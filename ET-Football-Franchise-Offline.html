@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ET Football V0.22 — Broadcast UI Edition</title>
+<title>ET Football V0.23 — Interface Update</title>
 <style>
 :root{--lime:#b7ff3c;--glass:rgba(5,12,18,.84);--line:#ffffff2e}
 *{box-sizing:border-box}
@@ -174,10 +174,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .modeBtn.active::before{background:var(--accent-lime);border-color:var(--accent-lime);box-shadow:0 0 18px #d1ff5766}
 .modeBtn b{font-size:11px;letter-spacing:1.1px}.modeBtn small{color:#aabbd0;font-size:10px}
 .modeBtn.active{border-color:#d1ff57a8;background:linear-gradient(145deg,#223d35,#10231f);box-shadow:inset 0 0 0 1px #d1ff5720,0 10px 32px #0005}
-.homeFeatureActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 14px}
+.homeFeatureActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 14px}
 #franchiseOpen,#offlineDownload{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:12px 15px;border-radius:13px;font-size:10px;letter-spacing:1.2px}
 #franchiseOpen{background:linear-gradient(100deg,#d1ff57,#efff9f);box-shadow:0 8px 28px #d1ff5724}
 #offlineDownload{border-color:#c3dfff44;background:linear-gradient(135deg,#142a40,#0c1928);color:#e5f1fc}
+#uiSettingsOpen{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:13px;border-color:#c3dfff44;background:linear-gradient(135deg,#142a40,#0c1928);color:#e5f1fc;font-size:10px;letter-spacing:1.2px}
 .setupGrid{gap:10px;margin:8px 0 14px}
 .setupGrid label{color:#a9bdd1;font-size:9px;letter-spacing:1.4px}
 .setupGrid select{min-height:42px;border-radius:11px;border-color:#d9edff30;background:linear-gradient(135deg,#0a1725,#101f30);color:#f3f8ff}
@@ -232,6 +233,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .franchiseDraftMeter span{color:#b4c6d9;font-size:9px;font-weight:900;letter-spacing:1px}
 .franchiseDraftMeter .franchiseProgressTrack{height:6px}
 .franchiseDraftMeter b{color:var(--accent-lime);font-size:11px}
+.franchiseRosterTools{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(120px,.8fr) minmax(180px,1fr) auto;align-items:center;gap:8px;margin:12px 0}
+.franchiseRosterTools .franchiseInput,.franchiseRosterTools .franchiseSelect{min-height:38px;padding:8px 10px;font-size:10px}
+.franchiseRosterTools span{color:#9eb3c8;font-size:8px;font-weight:900;letter-spacing:.8px;white-space:nowrap}
 .prospectReportHead{display:flex;align-items:center;gap:12px;padding:4px 0 15px}
 .prospectPosition{display:grid;place-items:center;width:47px;height:47px;border:1px solid #d1ff5766;border-radius:13px;background:linear-gradient(145deg,#d1ff5720,#d9edff08);color:var(--accent-lime);font-size:12px;font-weight:1000}
 .prospectReportHead b,.prospectReportHead small{display:block}
@@ -252,6 +256,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .pcCaption{display:block;margin-top:3px;color:#8ea5bb;font-size:8px;font-weight:800;letter-spacing:1.2px}
 .pcLab{writing-mode:initial;transform:none;width:auto;min-width:54px;padding:7px 9px;border:1px solid var(--stroke-soft);border-radius:999px;color:#c6d8eb;background:#d9edff08;font-size:8px;letter-spacing:1.3px}
 .pcRow{align-items:flex-start}
+.pcRow[hidden]{display:none}
 .pcCards{gap:9px}
 .play{border-color:#d9edff1e;border-radius:13px;background:linear-gradient(145deg,#102238,#091521);box-shadow:0 8px 24px #0003}
 .play:hover{border-color:var(--accent-lime);background:linear-gradient(145deg,#1b344c,#102033);box-shadow:0 10px 30px #0007}
@@ -287,6 +292,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
  .franchiseDraftMeter{gap:8px;padding:9px}
  .franchiseDraftMeter span{font-size:8px}
  .franchiseDraftMeter b{font-size:9px}
+ .franchiseRosterTools{grid-template-columns:1fr 1fr}
+ .franchiseRosterTools #frRosterSearch{grid-column:1/3}
+ .franchiseRosterTools span{grid-column:1/3}
  #scorebug{transform:scale(.72);transform-origin:left top}
  #topButtons{top:68px;right:8px;display:grid;grid-template-columns:repeat(2,auto)}
  #topButtons button{padding:7px 9px;font-size:8px}
@@ -296,6 +304,50 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pcTools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0;padding:8px;border:1px solid var(--stroke-soft);border-radius:13px;background:#d9edff07}
+.pcFilters{display:flex;gap:5px;flex-wrap:wrap}
+.pcFilter{padding:7px 10px;border:1px solid var(--stroke-soft);border-radius:999px;background:#0b1928;color:#aebfd1;font-size:8px;letter-spacing:1px}
+.pcFilter span{color:var(--accent-lime)}
+.pcFilter.active{border-color:var(--accent-lime);background:#d1ff5717;color:#f1f8ff}
+.pcSearchWrap{display:flex;align-items:center;min-width:min(210px,35vw)}
+#pcSearch{width:100%;min-height:33px;padding:7px 10px;border:1px solid var(--stroke-soft);border-radius:9px;background:#071321;color:#f4f8ff;font-size:10px}
+.play{position:relative}
+.play[hidden]{display:none}
+.playFavorite{position:absolute;z-index:2;top:5px;right:5px;display:grid;place-items:center;width:25px;height:25px;padding:0;border:1px solid #ffffff44;border-radius:50%;background:#071321e8;color:#a8bed2;font-size:14px;line-height:1}
+.playFavorite[aria-pressed="true"]{border-color:var(--accent-gold);color:var(--accent-gold);background:#1b2832}
+.pcEmpty{padding:12px;border:1px dashed var(--stroke-bright);border-radius:11px;color:#aebfd1;text-align:center;font-size:11px}
+.pcEmpty[hidden]{display:none}
+.uiSettingsOverlay{position:fixed;inset:0;z-index:12;display:none;place-items:center;overflow:auto;padding:16px;background:#02070ddc;backdrop-filter:blur(16px)}
+.uiSettingsOverlay.open{display:grid}
+.uiSettingsPanel{width:min(610px,96vw);padding:clamp(18px,4vw,30px);border:1px solid var(--stroke-bright);border-radius:23px;background:linear-gradient(145deg,#102238,#07111dfc 70%);box-shadow:0 30px 100px #000c}
+.uiSettingsHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--stroke-soft)}
+.uiSettingsHead small{color:var(--accent-gold);font-size:8px;font-weight:900;letter-spacing:2px}
+.uiSettingsHead h2{margin:4px 0 0;color:#f1f7ff;font-size:clamp(18px,4vw,25px);letter-spacing:1px}
+.uiSettingsHead button{border-radius:999px;background:#d9edff0b}
+.uiSettingsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.uiSettingsGrid label{display:grid;gap:7px;color:#adc0d3;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.uiSettingsGrid select{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--stroke-soft);border-radius:10px;background:#071321;color:#f3f8ff;font-size:12px}
+.uiSettingsActions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--stroke-soft);padding-top:12px}
+.uiSettingsActions p{margin:0}
+.uiSettingsActions button{border-radius:10px;background:#d9edff0b;border-color:var(--stroke-soft);color:#e1edf9;font-size:9px}
+#uiSettingsNotice{min-height:18px;color:#9eb3c8;font-size:10px}
+:root[data-ui-text="large"]{font-size:112.5%}
+:root[data-ui-contrast="high"]{--stroke-soft:#e8f4ff66;--stroke-bright:#e8f4ffbb;--text-muted:#d1dfed}
+:root[data-ui-theme="ice"]{--accent-lime:#a9d8ff;--accent-gold:#e5c886}
+:root[data-ui-hud="compact"] #scorebug{transform:scale(.82);transform-origin:left top}
+:root[data-ui-hud="minimal"] #scorebug{transform:scale(.74);transform-origin:left top}
+:root[data-ui-hud="minimal"] #radar,:root[data-ui-hud="minimal"] #help{display:none!important}
+:root[data-ui-motion="reduced"] *, :root[data-ui-motion="reduced"] *::before,:root[data-ui-motion="reduced"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+:root[data-ui-theme="ice"] #franchiseOpen,:root[data-ui-theme="ice"] #start{background:linear-gradient(100deg,#a9d8ff,#e1f3ff);box-shadow:0 8px 28px #a9d8ff24}
+:root[data-ui-theme="ice"] .homeSpotlight{border-color:#a9d8ff66}
+@media(max-width:760px){
+ .pcTools{align-items:stretch;flex-direction:column}
+ .pcSearchWrap{min-width:0;width:100%}
+ .pcFilters{justify-content:flex-start}
+ .uiSettingsGrid{grid-template-columns:1fr}
+ .uiSettingsPanel{max-height:calc(100vh - 24px);overflow:auto}
 }
 
 </style>
@@ -321,9 +373,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
  <div id="aiPanel" class="card"><b>SIMULATION DEBUG · F3</b>\nInitializing...</div>
  <div id="help" class="card"><b>PLAYER CONTROLS</b><br><kbd>W A S D</kbd> move (relative to camera) &nbsp; <kbd>SHIFT</kbd> sprint<br><kbd>1</kbd>–<kbd>5</kbd> throw to receiver (hold <kbd>SHIFT</kbd> = bullet, hold <kbd>L</kbd> = lob) &nbsp; <kbd>F</kbd> throw to most open<br><kbd>Q</kbd>/<kbd>E</kbd> juke &nbsp; <kbd>X</kbd> spin &nbsp; <kbd>Z</kbd> stiff-arm &nbsp; <kbd>SPACE</kbd> hurdle<br><kbd>V</kbd> dive / QB slide &nbsp; <kbd>B</kbd> throw away<br><kbd>C</kbd> camera &nbsp; <kbd>P</kbd> pause &nbsp; <kbd>H</kbd> this panel &nbsp; <kbd>ESC</kbd> back to playbook<br><b>PLAYBOOK</b>: keys <kbd>1</kbd>–<kbd>9</kbd> for the first nine or click any card &nbsp; 4th down: <kbd>U</kbd> punt, <kbd>G</kbd> field goal<br><kbd>F3</kbd> simulation debug · <kbd>I</kbd> player stats · <kbd>K</kbd> sound · <kbd>M</kbd> switch sides in Both Ways mode<br><b>DEFENSE</b>: <kbd>TAB</kbd> nearest defender · <kbd>G</kbd> nearest receiver · <kbd>N</kbd> cycle defender · <kbd>Q</kbd> tackle · <kbd>E</kbd> dive · <kbd>R</kbd> swat · <kbd>Z</kbd> strip attempt</div>
  <div id="playcall">
-  <div class="pcHead"><div><b>CALL YOUR PLAY</b><small class="pcCaption">20 DESIGNS · SELECT A CARD TO SET THE HUDDLE</small></div><span id="pcSub"></span></div>
-  <div class="pcRow"><div class="pcLab">PASS</div><div id="pcPass" class="pcCards"></div></div>
-  <div class="pcRow"><div class="pcLab">RUN</div><div id="pcRun" class="pcCards"></div></div>
+  <div class="pcHead"><div><b>CALL YOUR PLAY</b><small id="pcCaption" class="pcCaption">20 DESIGNS · SELECT A CARD TO SET THE HUDDLE</small></div><span id="pcSub"></span></div>
+  <div class="pcTools" role="toolbar" aria-label="Playbook filters"><div class="pcFilters"><button class="pcFilter active" data-play-filter="all" aria-pressed="true">ALL <span data-play-count="all"></span></button><button class="pcFilter" data-play-filter="pass" aria-pressed="false">PASS <span data-play-count="pass"></span></button><button class="pcFilter" data-play-filter="run" aria-pressed="false">RUN <span data-play-count="run"></span></button><button id="pcFavorites" class="pcFilter" aria-pressed="false">★ FAVORITES</button></div><label class="pcSearchWrap"><span class="srOnly">Search plays</span><input id="pcSearch" type="search" placeholder="Search plays..." autocomplete="off"></label></div>
+  <div class="pcRow" data-play-group="pass"><div class="pcLab">PASS</div><div id="pcPass" class="pcCards"></div></div>
+  <div class="pcRow" data-play-group="run"><div class="pcLab">RUN</div><div id="pcRun" class="pcCards"></div></div>
+  <div id="pcEmpty" class="pcEmpty" hidden>No plays match these filters.</div>
   <div id="fourth"><button data-k="punt">PUNT (U)</button><button data-k="fg">FIELD GOAL (G)</button><span id="fgInfo"></span></div>
  </div>
  <div id="defPlaycall" class="defPlaycall">
@@ -337,15 +391,28 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 </div>
 <div id="overlay"><div class="modal homeModal">
 <div class="homeBrandRow"><div class="eyebrow">ET SPORTS LAB · MASTER GRIDIRON</div><div class="homeLiveChip"><i></i>OFFLINE DOWNLOAD AVAILABLE</div></div>
-<div class="homeHeroRow"><div class="homeHeroCopy"><h1>ET FOOTBALL</h1><p class="lede"><b>V0.22 — THE BROADCAST UI EDITION</b><br>Build a franchise, sharpen your pass defense, and choose from 20 plays.</p><div class="homeHighlights"><span class="homeHighlight">32 TEAMS</span><span class="homeHighlight">17-GAME SEASON</span><span class="homeHighlight">1,700+ PROSPECTS</span></div></div><div class="homeSpotlight"><span>FRANCHISE SPOTLIGHT</span><strong>BUILD YOUR LEGACY</strong><p>Draft your roster. Win your division. Chase the championship.</p></div></div>
+<div class="homeHeroRow"><div class="homeHeroCopy"><h1>ET FOOTBALL</h1><p class="lede"><b>V0.23 — ACCESSIBILITY, PLAYBOOK &amp; ROSTER UI</b><br>Build a franchise, sharpen your pass defense, and choose from 20 plays.</p><div class="homeHighlights"><span class="homeHighlight">32 TEAMS</span><span class="homeHighlight">17-GAME SEASON</span><span class="homeHighlight">1,700+ PROSPECTS</span></div></div><div class="homeSpotlight"><span>FRANCHISE SPOTLIGHT</span><strong>BUILD YOUR LEGACY</strong><p>Draft your roster. Win your division. Chase the championship.</p></div></div>
 <div class="homeSectionTitle">CHOOSE YOUR GAME MODE<span>THREE WAYS TO TAKE THE FIELD</span></div>
 <div class="modeGrid"><button class="modeBtn active" data-mode="offense"><b>PLAY OFFENSE</b><small>Control the quarterback and ball carrier.</small></button><button class="modeBtn" data-mode="defense"><b>PLAY DEFENSE</b><small>Call coverage and control defenders against an AI offense.</small></button><button class="modeBtn" data-mode="both"><b>BOTH WAYS</b><small>Start on offense; switch sides between practice reps.</small></button></div>
-<div class="homeFeatureActions"><button id="franchiseOpen" class="primary">START FRANCHISE MODE</button><a id="offlineDownload" href="./ET-Football-Franchise-Offline.html" download>DOWNLOAD ONE-FILE OFFLINE EDITION</a></div>
+<div class="homeFeatureActions"><button id="franchiseOpen" class="primary">START FRANCHISE MODE</button><a id="offlineDownload" href="./ET-Football-Franchise-Offline.html" download>DOWNLOAD ONE-FILE OFFLINE EDITION</a><button id="uiSettingsOpen" type="button">UI &amp; ACCESSIBILITY</button></div>
 <div class="homeSectionTitle">QUICK PLAY SETTINGS<span>TUNE YOUR NEXT MATCHUP</span></div>
 <div class="setupGrid"><div><label>DIFFICULTY</label><select id="setupDifficulty"><option value="rookie">Rookie</option><option value="pro" selected>Pro</option><option value="allpro">All-Pro</option></select></div><div><label>WEATHER</label><select id="setupWeather"><option value="clear">Clear</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="fog">Fog</option></select></div><div><label>TIME OF DAY</label><select id="setupTime"><option value="night" selected>Night</option><option value="dusk">Dusk</option><option value="day">Day</option></select></div><div><label>STADIUM STYLE</label><select id="setupStadium"><option value="gridiron">Gridiron Bowl</option><option value="dome">Indoor Dome</option><option value="college">College Bowl</option><option value="historic">Historic Field</option></select></div><div><label>GRAPHICS</label><select id="setupGraphics"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="ultra">Ultra</option></select></div><div><label>ANNOUNCER</label><select id="setupAnnouncer"><option value="off">Off</option><option value="on">On</option></select></div></div>
 <div class="diffRow"><span>AI LEVEL</span><button class="diffBtn" data-difficulty="rookie">ROOKIE</button><button class="diffBtn active" data-difficulty="pro">PRO</button><button class="diffBtn" data-difficulty="allpro">ALL-PRO</button></div>
 <div class="homeFooter"><p>PC keyboard + gamepad · <b>F3</b> diagnostics · <b>I</b> player stats · <b>K</b> sound<br>Franchise progress saves in this browser. Download the standalone file for offline play.</p><button id="start">QUICK PLAY</button></div>
 </div></div>
+<div id="uiSettingsOverlay" class="uiSettingsOverlay" aria-hidden="true">
+ <section id="uiSettingsPanel" class="uiSettingsPanel" role="dialog" aria-modal="true" aria-labelledby="uiSettingsTitle">
+  <div class="uiSettingsHead"><div><small>PERSONALIZE YOUR EXPERIENCE</small><h2 id="uiSettingsTitle">INTERFACE SETTINGS</h2></div><button id="uiSettingsClose" type="button" aria-label="Close interface settings">CLOSE</button></div>
+  <div class="uiSettingsGrid">
+   <label for="uiTextSize">TEXT SIZE<select id="uiTextSize"><option value="standard">Standard</option><option value="large">Large</option></select></label>
+   <label for="uiContrast">CONTRAST<select id="uiContrast"><option value="standard">Standard</option><option value="high">High contrast</option></select></label>
+   <label for="uiTheme">ACCENT THEME<select id="uiTheme"><option value="broadcast">Broadcast lime</option><option value="ice">Ice blue</option></select></label>
+   <label for="uiMotion">MOTION<select id="uiMotion"><option value="standard">Standard</option><option value="reduced">Reduced</option></select></label>
+   <label for="uiHud">GAME HUD<select id="uiHud"><option value="full">Full</option><option value="compact">Compact</option><option value="minimal">Minimal</option></select></label>
+  </div>
+  <div class="uiSettingsActions"><button id="uiSettingsReset" type="button">RESTORE DEFAULTS</button><p id="uiSettingsNotice" aria-live="polite">Your interface choices are saved in this browser.</p></div>
+ </section>
+</div>
 <div id="franchiseOverlay" class="franchiseOverlay"><div class="modal franchiseModal"><div id="franchiseContent"></div></div></div>
 <div id="pauseOverlay"><div class="modal"><h1>PAUSED</h1><p>The game clock and CPU transitions are stopped.</p><button id="resume">RESUME GAME</button><p><small>Press P or click Resume to continue.</small></p></div></div>
 <div id="final"><div class="modal"><h1 id="finalTitle">FINAL</h1><p id="finalScore" style="font-size:26px;font-weight:800"></p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
@@ -54701,6 +54768,9 @@ return { OutputPass };
 
 
 
+
+
+
 const V3=THREE.Vector3,clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp;
 const $=id=>document.getElementById(id),rr=(a,b)=>a+Math.random()*(b-a);
 const Y=1.2,yd2x=y=>-60+y*Y,x2yd=x=>(x+60)/Y;
@@ -55932,8 +56002,42 @@ function choosePlay(i){
  if(paused||G.phase!=='playcall')return;const pl=PLAYS[i];if(!pl)return;G.play=pl;lineUp(pl);showRoutes(pl);
  G.phase='presnap';G.playClock=25;hidePlaycall();$('snapHint').style.display='block';status(`${pl.name} — read the defense, then snap the ball`)}
 function delayOfGame(){flash('DELAY OF GAME — 5 YARDS');G.ballYd=Math.max(1,G.ballYd-5);G.toGo+=5;G.los=yd2x(G.ballYd);G.playClock=25;lineUp(G.play);showRoutes(G.play);setBug()}
-{const mkCard=(pl,i,host)=>{const d=document.createElement('div');d.className='play';d.innerHTML=`<canvas width="150" height="96"></canvas><div class="nm"><i>${i<9?i+1:'CLICK'}</i>${pl.name}</div>`;host.appendChild(d);drawDiagram(d.querySelector('canvas'),pl);d.onclick=()=>choosePlay(i)};
- PLAYS.forEach((pl,i)=>mkCard(pl,i,pl.type==='pass'?$('pcPass'):$('pcRun')))}
+const PLAY_FAVORITES_KEY='etFootball.playFavorites.v1';
+let playFavorites=new Set();
+try{const stored=JSON.parse(localStorage.getItem(PLAY_FAVORITES_KEY)||'[]');if(Array.isArray(stored))playFavorites=new Set(stored.filter(id=>PLAYS.some(p=>p.id===id)))}catch(err){console.warn('Saved play favorites could not be loaded:',err)}
+let playFilter='all',playFavoritesOnly=false;
+function applyPlaybookFilters(){
+ const query=$('pcSearch').value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('.play').forEach(card=>{
+  const visible=(playFilter==='all'||card.dataset.playType===playFilter)&&(!playFavoritesOnly||playFavorites.has(card.dataset.playId))&&(!query||card.dataset.playName.includes(query));
+  card.hidden=!visible;if(visible)shown++
+ });
+ document.querySelectorAll('[data-play-group]').forEach(group=>group.hidden=!group.querySelector('.play:not([hidden])'));
+ $('pcEmpty').hidden=shown>0;
+ $('pcCaption').textContent=`${shown} ${shown===1?'PLAY':'PLAYS'} SHOWN · SELECT A CARD TO SET THE HUDDLE`;
+ document.querySelectorAll('[data-play-filter]').forEach(button=>{const active=button.dataset.playFilter===playFilter;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
+ $('pcFavorites').classList.toggle('active',playFavoritesOnly);$('pcFavorites').setAttribute('aria-pressed',String(playFavoritesOnly));
+ for(const type of ['all','pass','run'])document.querySelector(`[data-play-count="${type}"]`).textContent=type==='all'?PLAYS.length:PLAYS.filter(p=>p.type===type).length;
+}
+function savePlayFavorites(){
+ try{localStorage.setItem(PLAY_FAVORITES_KEY,JSON.stringify([...playFavorites]))}
+ catch(err){console.error('Play favorites could not be saved:',err);status('Favorites are available this session, but browser storage is unavailable.')}
+}
+{
+ const mkCard=(pl,i,host)=>{
+  const d=document.createElement('div');d.className='play';d.dataset.playId=pl.id;d.dataset.playType=pl.type;d.dataset.playName=pl.name.toLowerCase();d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label',`Choose ${pl.name}, ${pl.type} play`);
+  d.innerHTML=`<canvas width="150" height="96"></canvas><button class="playFavorite" type="button" aria-label="Favorite ${pl.name}" aria-pressed="${playFavorites.has(pl.id)}">${playFavorites.has(pl.id)?'★':'☆'}</button><div class="nm"><i>${i<9?i+1:'CLICK'}</i>${pl.name}</div>`;
+  host.appendChild(d);drawDiagram(d.querySelector('canvas'),pl);
+  d.addEventListener('click',e=>{if(e.target.closest('.playFavorite'))return;choosePlay(i)});
+  d.addEventListener('keydown',e=>{if(e.target===d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choosePlay(i)}});
+  d.querySelector('.playFavorite').addEventListener('click',e=>{e.stopPropagation();if(playFavorites.has(pl.id))playFavorites.delete(pl.id);else playFavorites.add(pl.id);e.currentTarget.setAttribute('aria-pressed',String(playFavorites.has(pl.id)));e.currentTarget.textContent=playFavorites.has(pl.id)?'★':'☆';savePlayFavorites();applyPlaybookFilters()})
+ };
+ PLAYS.forEach((pl,i)=>mkCard(pl,i,pl.type==='pass'?$('pcPass'):$('pcRun')));
+ document.querySelectorAll('[data-play-filter]').forEach(button=>button.addEventListener('click',()=>{playFilter=button.dataset.playFilter;applyPlaybookFilters()}));
+ $('pcSearch').addEventListener('input',applyPlaybookFilters);
+ $('pcFavorites').addEventListener('click',()=>{playFavoritesOnly=!playFavoritesOnly;applyPlaybookFilters()});
+ applyPlaybookFilters()
+}
 document.querySelectorAll('#fourth button').forEach(b=>b.onclick=()=>startKick(b.dataset.k));
 
 /* ================= CAMERA ================= */
@@ -56254,9 +56358,21 @@ function frShowProspect(){
  host.innerHTML=`<div class="prospectReportHead"><span class="prospectPosition">${p.position}</span><div><b>${p.name}</b><small>ROOKIE PROSPECT · AGE ${p.age}</small></div></div><div class="prospectRatings"><div><span>OVERALL RATING</span><b>${p.overall}</b><i><em style="width:${p.overall}%"></em></i></div><div><span>DEVELOPMENT POTENTIAL</span><b>${p.potential}</b><i><em style="width:${p.potential}%"></em></i></div></div><div class="prospectSalary">ESTIMATED SALARY <b>${p.salary.toLocaleString()} CREDITS</b></div>`;
 }
 function frRenderRoster(host){
- const save=FR.save,team=frTeam(save,save.userTeam),players=frRosterPlayers(save,team.id).sort((a,b)=>a.position.localeCompare(b.position)||b.overall-a.overall);
+ const save=FR.save,team=frTeam(save,save.userTeam);
  host.innerHTML=`<div class="franchiseHead"><h2>${team.name} · ROSTER</h2><button data-fr-action="home">FRANCHISE HOME</button></div><div class="franchiseStatus">Training costs 350 credits per player and adds one overall point, up to 99. Current credits: ${save.credits.toLocaleString()}.</div>
-  <div class="franchiseTableWrap"><table class="franchiseTable"><thead><tr><th>POS</th><th>PLAYER</th><th>OVR</th><th>POT</th><th>AGE</th><th>TRAIN</th></tr></thead><tbody>${players.map(p=>`<tr><td>${p.position}</td><td>${p.name}</td><td>${p.overall}</td><td>${p.potential}</td><td>${p.age}</td><td><button data-fr-train="${p.id}" ${p.overall>=99?'disabled':''}>350 CR</button></td></tr>`).join('')}</tbody></table></div><p class="franchiseNote">${players.length} players · ${team.overall} team overall · ${save.prospects.length.toLocaleString()} draft prospects remain.</p>`;
+  <div class="franchiseRosterTools"><label for="frRosterSearch" class="srOnly">Search roster</label><input id="frRosterSearch" class="franchiseInput" type="search" placeholder="Search roster..."><label for="frRosterPosition" class="srOnly">Filter roster by position</label><select id="frRosterPosition" class="franchiseSelect"><option value="ALL">ALL POSITIONS</option>${Object.keys(FR_ROSTER_COUNTS).map(pos=>`<option value="${pos}">${pos}</option>`).join('')}</select><label for="frRosterSort" class="srOnly">Sort roster</label><select id="frRosterSort" class="franchiseSelect"><option value="overall">OVERALL · HIGH TO LOW</option><option value="potential">POTENTIAL · HIGH TO LOW</option><option value="age">AGE · LOW TO HIGH</option><option value="name">NAME · A TO Z</option></select><span id="frRosterCount" role="status"></span></div>
+  <div class="franchiseTableWrap"><table class="franchiseTable"><thead><tr><th>POS</th><th>PLAYER</th><th>OVR</th><th>POT</th><th>AGE</th><th>TRAIN</th></tr></thead><tbody id="frRosterRows"></tbody></table></div><p class="franchiseNote"><span id="frRosterSummary"></span> · ${team.overall} team overall · ${save.prospects.length.toLocaleString()} draft prospects remain.</p>`;
+ frFillRoster()
+}
+function frFillRoster(){
+ const rows=$('frRosterRows');if(!rows||!FR.save)return;
+ const team=frTeam(FR.save,FR.save.userTeam),query=($('frRosterSearch')?.value||'').trim().toLowerCase(),position=$('frRosterPosition')?.value||'ALL',sort=$('frRosterSort')?.value||'overall';
+ const players=frRosterPlayers(FR.save,team.id).filter(p=>(position==='ALL'||p.position===position)&&(!query||`${p.name} ${p.position}`.toLowerCase().includes(query)));
+ const comparators={overall:(a,b)=>b.overall-a.overall||a.name.localeCompare(b.name),potential:(a,b)=>b.potential-a.potential||b.overall-a.overall,age:(a,b)=>a.age-b.age||a.name.localeCompare(b.name),name:(a,b)=>a.name.localeCompare(b.name)};
+ players.sort(comparators[sort]||comparators.overall);
+ rows.innerHTML=players.map(p=>`<tr><td>${p.position}</td><td>${p.name}</td><td>${p.overall}</td><td>${p.potential}</td><td>${p.age}</td><td><button data-fr-train="${p.id}" ${p.overall>=99?'disabled':''}>350 CR</button></td></tr>`).join('');
+ $('frRosterCount').textContent=`${players.length} / ${frRosterPlayers(FR.save,team.id).length} PLAYERS`;
+ $('frRosterSummary').textContent=players.length?`${players.length} players shown`:'No players match your filters';
 }
 function frRenderStandings(host){
  const conferences=['Aurora','Summit'];
@@ -56404,11 +56520,54 @@ function frBindUI(){
   const train=e.target.closest('[data-fr-train]');if(train){frTrainPlayer(train.dataset.frTrain);return}
   const button=e.target.closest('[data-fr-action]');if(button)frHandleAction(button.dataset.frAction)
  });
- $('franchiseContent').addEventListener('input',e=>{if(e.target.id==='frProspectSearch')frFillProspectList()});
- $('franchiseContent').addEventListener('change',e=>{if(e.target.id==='frPositionFilter')frFillProspectList();if(e.target.id==='frProspectList')frShowProspect()});
+ $('franchiseContent').addEventListener('input',e=>{if(e.target.id==='frProspectSearch')frFillProspectList();if(e.target.id==='frRosterSearch')frFillRoster()});
+ $('franchiseContent').addEventListener('change',e=>{if(e.target.id==='frPositionFilter')frFillProspectList();if(e.target.id==='frProspectList')frShowProspect();if(['frRosterPosition','frRosterSort'].includes(e.target.id))frFillRoster()});
 }
 const SETTINGS_KEY='etFootball.settings.v010';
+const UI_SETTINGS_KEY='etFootball.ui.v1';
+const UI_SETTING_DEFAULTS={text:'standard',contrast:'standard',theme:'broadcast',motion:'standard',hud:'full'};
+let settingsReturnFocus=null;
 function safeSelect(id,value){const el=$(id);if(!el)return;if([...el.options].some(o=>o.value===value))el.value=value;}
+function applyUISettings(){
+ const root=document.documentElement;
+ root.dataset.uiText=$('uiTextSize').value;
+ root.dataset.uiContrast=$('uiContrast').value;
+ root.dataset.uiTheme=$('uiTheme').value;
+ root.dataset.uiMotion=$('uiMotion').value;
+ root.dataset.uiHud=$('uiHud').value;
+}
+function persistUISettings(){
+ applyUISettings();
+ const value={text:$('uiTextSize').value,contrast:$('uiContrast').value,theme:$('uiTheme').value,motion:$('uiMotion').value,hud:$('uiHud').value};
+ try{localStorage.setItem(UI_SETTINGS_KEY,JSON.stringify(value));$('uiSettingsNotice').textContent='Interface settings saved in this browser.'}
+ catch(err){console.error('Interface settings could not be saved:',err);$('uiSettingsNotice').textContent='Settings apply for this session, but browser storage is unavailable.'}
+}
+function openUISettings(opener){
+ settingsReturnFocus=opener;$('uiSettingsOverlay').classList.add('open');$('uiSettingsOverlay').setAttribute('aria-hidden','false');$('uiTextSize').focus()
+}
+function closeUISettings(){
+ $('uiSettingsOverlay').classList.remove('open');$('uiSettingsOverlay').setAttribute('aria-hidden','true');
+ if(settingsReturnFocus?.isConnected)settingsReturnFocus.focus()
+}
+function initUISettings(){
+ const values={...UI_SETTING_DEFAULTS},notice=$('uiSettingsNotice');
+ try{const saved=JSON.parse(localStorage.getItem(UI_SETTINGS_KEY)||'null');if(saved&&typeof saved==='object')for(const [key,value] of Object.entries({text:'uiTextSize',contrast:'uiContrast',theme:'uiTheme',motion:'uiMotion',hud:'uiHud'})){if($(value).options&&[...$(value).options].some(o=>o.value===saved[key]))values[key]=saved[key]}}
+ catch(err){console.error('Saved interface settings could not be loaded:',err);notice.textContent='Saved interface settings could not be read; defaults are active.'}
+ for(const [key,id] of Object.entries({text:'uiTextSize',contrast:'uiContrast',theme:'uiTheme',motion:'uiMotion',hud:'uiHud'}))$(id).value=values[key];
+ applyUISettings();
+ $('uiSettingsOpen').addEventListener('click',e=>openUISettings(e.currentTarget));
+ $('uiSettingsClose').addEventListener('click',closeUISettings);
+ $('uiSettingsOverlay').addEventListener('click',e=>{if(e.target===$('uiSettingsOverlay'))closeUISettings()});
+ $('uiSettingsOverlay').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();closeUISettings();return}
+  if(e.key!=='Tab')return;
+  const items=[...$('uiSettingsPanel').querySelectorAll('button,select')].filter(el=>!el.disabled),first=items[0],last=items.at(-1);
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ });
+ document.querySelectorAll('.uiSettingsGrid select').forEach(el=>el.addEventListener('change',persistUISettings));
+ $('uiSettingsReset').addEventListener('click',()=>{for(const [key,id] of Object.entries({text:'uiTextSize',contrast:'uiContrast',theme:'uiTheme',motion:'uiMotion',hud:'uiHud'}))$(id).value=UI_SETTING_DEFAULTS[key];persistUISettings()});
+}
 function saveSettings(){
  try{localStorage.setItem(SETTINGS_KEY,JSON.stringify({mode:selectedMode,difficulty:$('setupDifficulty').value,weather:$('setupWeather').value,timeOfDay:$('setupTime').value,stadium:$('setupStadium').value,graphics:$('setupGraphics').value,announcer:$('setupAnnouncer').value,audio:audioEnabled}));}catch(e){/* Storage may be disabled for local files; settings still work for this session. */}
 }
@@ -56422,6 +56581,7 @@ function loadSettings(){
  }catch(e){console.warn('Saved ET Football settings were ignored:',e)}
 }
 loadSettings();
+initUISettings();
 frBindUI();
 document.querySelectorAll('#setupDifficulty,#setupWeather,#setupTime,#setupStadium,#setupGraphics,#setupAnnouncer').forEach(el=>el.addEventListener('change',saveSettings));
 $('setupDifficulty').addEventListener('change',()=>document.querySelectorAll('[data-difficulty]').forEach(x=>x.classList.toggle('active',x.dataset.difficulty===$('setupDifficulty').value)));
@@ -56500,6 +56660,9 @@ function frame(now){
 applyVisualQuality('medium');setAudioEnabled(audioEnabled);lineUp(null);drawJumbo();requestAnimationFrame(frame);
 window.__ET={G,P,B,AI,PHYSICS,FIXED_DT,get L(){return L},snap,choosePlay,showPlaycall,showDefensePlaycall,PLAYS,setPaused,applyVisualQuality,get visualQuality(){return visualQuality},setWeather,setTimeOfDay,setStadium,switchDefender,chooseCPURunTarget,franchiseDebug(){const s=FR.save;return{teamCount:s?.teams.length||0,playerCount:s?.players.length||0,availableProspects:s?.prospects.length||0,stage:s?.stage||null,week:s?.week||0,draftPick:s?.draft.pickIndex||0,scheduledWeeks:s?.schedule.length||0,franchiseActive:FR.inGame}},debug(){return{players:ALL.length,contacts:PHYSICS.contacts,assignments:DEF.filter(d=>d.assignment).length,tendencies:AI.getTendencies(),fumbles:G.fumbles,fumbleRecoveries:G.fumbleRecoveries,visualQuality,mode:G.activeMode,weather:G.weather,stadium:G.stadium,fps:runtimeFPS,audioEnabled}}};
 </script>
+
+
+
 
 
 <!-- Bundled Three.js notice:
