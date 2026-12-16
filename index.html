@@ -99,6 +99,34 @@ h1{margin:0;color:var(--lime);font-size:44px;letter-spacing:3px;font-style:itali
 @media(max-width:980px){#topButtons{gap:4px}#topButtons button{padding:8px 9px;font-size:9px}}
 #weatherTint{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#07142610,#0a172000);opacity:0;transition:opacity .5s}
 @media(max-width:760px){.modeGrid{grid-template-columns:1fr}.modeBtn{min-height:52px}.setupGrid{grid-template-columns:1fr 1fr}.defSection{grid-template-columns:72px 1fr}.defFoot{align-items:flex-start;flex-direction:column}#liveStats{display:none!important}}
+.franchiseOverlay{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;overflow:auto;padding:16px;background:rgba(2,8,12,.94);backdrop-filter:blur(10px)}
+.franchiseModal{width:min(980px,98vw);max-height:94vh;overflow:auto;text-align:left;padding:24px}
+.franchiseHead{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff24;padding-bottom:12px;margin-bottom:14px}
+.franchiseHead h2{margin:0;color:var(--lime);font-size:clamp(22px,4vw,34px);letter-spacing:2px}
+.franchiseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.franchiseCard{background:#071521;border:1px solid #ffffff20;border-radius:12px;padding:14px}
+.franchiseCard h3{margin:0 0 8px;color:#c8ff4d;font-size:13px;letter-spacing:1px}
+.franchiseCard p,.franchiseNote{color:#b4c5d0;font-size:12px;line-height:1.55}
+.franchiseStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.franchiseStat{background:#08131c;border:1px solid #ffffff1b;border-radius:9px;padding:10px;text-align:center}
+.franchiseStat b{display:block;color:#c8ff4d;font-size:20px}.franchiseStat small{color:#aab8c5;font-size:9px;letter-spacing:1px}
+.franchiseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.franchiseActions button,.franchiseCard button{background:#142b3a;border:1px solid #ffffff2a}
+.franchiseActions button.primary,.franchiseCard button.primary{background:var(--lime);color:#07120b;border:0}
+.franchiseSelect,.franchiseInput{width:100%;background:#0a1825;color:#eff7ff;border:1px solid #ffffff35;border-radius:8px;padding:10px;font:inherit}
+.franchiseTableWrap{max-height:44vh;overflow:auto;border:1px solid #ffffff1c;border-radius:9px}
+.franchiseTable{width:100%;border-collapse:collapse;font-size:11px;color:#dbe5ed}
+.franchiseTable th,.franchiseTable td{padding:7px 8px;text-align:left;border-bottom:1px solid #ffffff12}
+.franchiseTable th{position:sticky;top:0;background:#112435;color:#c8ff4d}
+.franchiseProspectList{height:260px}
+.franchiseTeamMark{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.franchiseStatus{padding:10px;border-radius:8px;background:#10241b;color:#dbf4c0;font-size:12px;margin:10px 0}
+.franchiseHomeGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.franchiseFooter{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px;color:#91a69a;font-size:10px}
+#franchiseOpen{width:100%;margin:2px 0 7px;background:linear-gradient(90deg,#c8ff4d,#e0ff93);color:#07120b;border:0;font-size:13px;font-weight:1000;letter-spacing:1.2px}
+#offlineDownload{display:block;width:100%;margin:0 0 7px;padding:9px;border:1px solid #ffffff40;border-radius:9px;background:#10241b;color:#fff;text-align:center;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.7px}
+#offlineDownload:hover{border-color:var(--lime)}
+@media(max-width:700px){.franchiseGrid,.franchiseHomeGrid{grid-template-columns:1fr}.franchiseStats{grid-template-columns:repeat(2,1fr)}.franchiseModal{padding:16px}}
 
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -138,11 +166,14 @@ h1{margin:0;color:var(--lime);font-size:44px;letter-spacing:3px;font-style:itali
  </div>
  <div id="cpuBox"></div>
 </div>
-<div id="overlay"><div class="modal"><div class="eyebrow">ET SPORTS LAB · MASTER GRIDIRON</div><h1>ET FOOTBALL</h1><p class="lede"><b>V0.10 — FIELD READY EDITION</b><br>More ways to play, expanded defensive controls, stadium architecture, environmental effects and broadcast presentation.</p>
+<div id="overlay"><div class="modal"><div class="eyebrow">ET SPORTS LAB · MASTER GRIDIRON</div><h1>ET FOOTBALL</h1><p class="lede"><b>V0.20 — FRANCHISE & CHAMPIONSHIP EDITION</b><br>Build a team, draft a roster, play a full season, and chase the Gridiron Championship.</p>
 <div class="modeGrid"><button class="modeBtn active" data-mode="offense"><b>PLAY OFFENSE</b><small>Control the quarterback and ball carrier.</small></button><button class="modeBtn" data-mode="defense"><b>PLAY DEFENSE</b><small>Call coverage and control defenders against an AI offense.</small></button><button class="modeBtn" data-mode="both"><b>BOTH WAYS</b><small>Start on offense; switch sides between practice reps.</small></button></div>
+<button id="franchiseOpen" class="primary">START FRANCHISE MODE</button>
+<a id="offlineDownload" href="./ET-Football-Franchise-Offline.html" download>DOWNLOAD ONE-FILE OFFLINE EDITION</a>
 <div class="setupGrid"><div><label>DIFFICULTY</label><select id="setupDifficulty"><option value="rookie">Rookie</option><option value="pro" selected>Pro</option><option value="allpro">All-Pro</option></select></div><div><label>WEATHER</label><select id="setupWeather"><option value="clear">Clear</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="fog">Fog</option></select></div><div><label>TIME OF DAY</label><select id="setupTime"><option value="night" selected>Night</option><option value="dusk">Dusk</option><option value="day">Day</option></select></div><div><label>STADIUM STYLE</label><select id="setupStadium"><option value="gridiron">Gridiron Bowl</option><option value="dome">Indoor Dome</option><option value="college">College Bowl</option><option value="historic">Historic Field</option></select></div><div><label>GRAPHICS</label><select id="setupGraphics"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="ultra">Ultra</option></select></div><div><label>ANNOUNCER</label><select id="setupAnnouncer"><option value="off">Off</option><option value="on">On</option></select></div></div>
 <div class="diffRow"><span>AI LEVEL</span><button class="diffBtn" data-difficulty="rookie">ROOKIE</button><button class="diffBtn active" data-difficulty="pro">PRO</button><button class="diffBtn" data-difficulty="allpro">ALL-PRO</button></div>
-<button id="start">ENTER THE STADIUM</button><p><small>PC keyboard + gamepad left-stick movement · Three.js engine loads from the internet · F3 opens simulation diagnostics · I opens player stats · K toggles sound · settings are remembered when browser storage is available</small></p></div></div>
+<button id="start">QUICK PLAY</button><p><small>PC keyboard + gamepad left-stick movement · Three.js engine loads from the internet · F3 opens simulation diagnostics · I opens player stats · K toggles sound · franchise progress is saved in this browser</small></p></div></div>
+<div id="franchiseOverlay" class="franchiseOverlay"><div class="modal franchiseModal"><div id="franchiseContent"></div></div></div>
 <div id="pauseOverlay"><div class="modal"><h1>PAUSED</h1><p>The game clock and CPU transitions are stopped.</p><button id="resume">RESUME GAME</button><p><small>Press P or click Resume to continue.</small></p></div></div>
 <div id="final"><div class="modal"><h1 id="finalTitle">FINAL</h1><p id="finalScore" style="font-size:26px;font-weight:800"></p><button onclick="location.reload()">PLAY AGAIN</button></div></div>
 
@@ -346,7 +377,7 @@ const jumbo=new THREE.Mesh(new THREE.PlaneGeometry(38,15),new THREE.MeshBasicMat
 box(1,3,40,M(0x10171c),98,19,0);
 function drawJumbo(){jg.fillStyle='#050d1c';jg.fillRect(0,0,1024,400);const gr=jg.createLinearGradient(0,0,1024,0);gr.addColorStop(0,'#1c58cc');gr.addColorStop(.5,'#0b1d44');gr.addColorStop(1,'#c3283a');jg.fillStyle=gr;jg.fillRect(0,0,1024,90);
  jg.fillStyle='#fff';jg.textAlign='center';jg.font='900 56px Arial';jg.fillText('ET FOOTBALL',512,66);
- jg.font='900 150px Arial';const defSide=G.activeMode==='defense';jg.fillText(defSide?`${G.away}   —   ${G.home}`:`${G.home}   —   ${G.away}`,512,255);jg.font='700 34px Arial';jg.fillStyle='#b7ff3c';jg.fillText(`${defSide?'CPU':'ET'}   vs   ${defSide?'ET':'CPU'}        Q${Math.min(G.q,4)}   ${fmtClock(G.clock)}`,512,340);jt.needsUpdate=true}
+ jg.font='900 150px Arial';const defSide=G.activeMode==='defense',names=franchiseLabels();jg.fillText(defSide?`${G.away}   —   ${G.home}`:`${G.home}   —   ${G.away}`,512,255);jg.font='700 34px Arial';jg.fillStyle='#b7ff3c';jg.fillText(`${defSide?names.away:names.home}   vs   ${defSide?names.home:names.away}        Q${Math.min(G.q,4)}   ${fmtClock(G.clock)}`,512,340);jt.needsUpdate=true}
 
 
 /* ================= V0.8 WEATHER, TIME AND FIELD DETAIL ================= */
@@ -1251,7 +1282,7 @@ function cpuPossession(ytg,label){
  const ok=advanceClock(rr(55,95));
  gameDelay(()=>{box.style.display='none';if(!ok||G.phase==='over')return;startSeries(etStart)},3600)}
 function startSeries(yd){if(G.phase==='over')return;G.ballYd=yd;G.firstYd=Math.min(100,yd+10);G.down=1;G.toGo=10;G.los=yd2x(yd);showPlaycall()}
-function gameOver(){G.phase='over';gameTimers.length=0;setPaused(false);hidePlaycall();$('defPlaycall').classList.remove('show');$('final').style.display='flex';const userScore=G.activeMode==='defense'?G.away:G.home,cpuScore=G.activeMode==='defense'?G.home:G.away;const w=userScore>cpuScore?'VICTORY!':userScore<cpuScore?'DEFEAT':'TIE GAME';$('finalTitle').textContent=w;$('finalScore').textContent=`${G.activeMode==='defense'?'ET':'ET'} ${userScore}  —  CPU ${cpuScore}`}
+function gameOver(){if(FR.inGame){finishFranchiseGame();return}G.phase='over';gameTimers.length=0;setPaused(false);hidePlaycall();$('defPlaycall').classList.remove('show');$('final').style.display='flex';const userScore=G.activeMode==='defense'?G.away:G.home,cpuScore=G.activeMode==='defense'?G.home:G.away;const w=userScore>cpuScore?'VICTORY!':userScore<cpuScore?'DEFEAT':'TIE GAME';$('finalTitle').textContent=w;$('finalScore').textContent=`${G.activeMode==='defense'?'ET':'ET'} ${userScore}  —  CPU ${cpuScore}`}
 
 /* ----- punt / field goal ----- */
 function startKick(kind){
@@ -1351,16 +1382,16 @@ function defensiveControlAction(code){
 /* ================= PLAYCALL / PRESNAP ================= */
 function setBug(){
  if($('modeTag')&&G.mode!=='offense')$('modeTag').textContent=G.activeMode==='defense'?'DEFENSE PRACTICE · CPU OFFENSE':'BOTH WAYS · ET OFFENSE';
- const defenseSide=G.activeMode==='defense';$('scorebug').querySelector('.sbt.h span').textContent=defenseSide?'CPU':'ET';$('scorebug').querySelector('.sbt.a span').textContent=defenseSide?'ET':'CPU';$('sbHome').textContent=defenseSide?G.away:G.home;$('sbAway').textContent=defenseSide?G.home:G.away;
+ const defenseSide=G.activeMode==='defense',names=franchiseLabels();$('scorebug').querySelector('.sbt.h span').textContent=defenseSide?names.away:names.home;$('scorebug').querySelector('.sbt.a span').textContent=defenseSide?names.home:names.away;$('sbHome').textContent=defenseSide?G.away:G.home;$('sbAway').textContent=defenseSide?G.home:G.away;
  $('sbQ').textContent=`${['','1ST','2ND','3RD','4TH'][Math.min(G.q,4)]} · ${fmtClock(G.clock)}`;
  const gl=G.firstYd>=100;$('sbDown').textContent=`${ord(G.down)} & ${gl?'Goal':G.toGo}`;
- const y=Math.round(G.ballYd);$('sbSpot').textContent='Ball on '+(y===50?'50':y<50?'ET '+y:'CPU '+(100-y))}
+ const y=Math.round(G.ballYd);$('sbSpot').textContent='Ball on '+(y===50?'50':y<50?names.home+' '+y:names.away+' '+(100-y))}
 function hidePlaycall(){$('playcall').classList.remove('show');$('snapHint').style.display='none'}
 function showPlaycall(){
  if(G.activeMode==='defense'){showDefensePlaycall();return;}
  $('defPlaycall').classList.remove('show');G.phase='playcall';G.play=null;lineUp(null);clearRoutes();G.stamina=100;setBug();
  $('playcall').classList.add('show');$('fourth').style.display=G.down===4?'flex':'none';
- $('pcSub').textContent=`${ord(G.down)} & ${G.firstYd>=100?'Goal':G.toGo} · Q${Math.min(G.q,4)} ${fmtClock(G.clock)} · ${G.difficulty.toUpperCase()} · ET ${G.home} – CPU ${G.away}`;
+ const names=franchiseLabels();$('pcSub').textContent=`${ord(G.down)} & ${G.firstYd>=100?'Goal':G.toGo} · Q${Math.min(G.q,4)} ${fmtClock(G.clock)} · ${G.difficulty.toUpperCase()} · ${names.home} ${G.home} – ${names.away} ${G.away}`;
  if(G.down===4){const d=Math.round((100-G.ballYd)+17);$('fgInfo').textContent=`4th down — ${d}-yd field goal attempt available`}
  status('Call a play — assignment + situation AI active · press 1–9 or click a card')}
 function choosePlay(i){
@@ -1476,6 +1507,366 @@ $('pauseBtn').onclick=()=>{if(G.phase==='menu'||G.phase==='over')return;setPause
 $('resume').onclick=()=>setPaused(false);
 document.querySelectorAll('[data-difficulty]').forEach(b=>b.onclick=()=>{G.difficulty=b.dataset.difficulty;document.querySelectorAll('[data-difficulty]').forEach(x=>x.classList.toggle('active',x===b));const q=$('setupDifficulty');if(q)q.value=G.difficulty;saveSettings()});
 let selectedMode='offense';
+const FRANCHISE_KEY='etFootball.franchise.v1';
+const FR_PROSPECT_COUNT=1700;
+const FR_TEAM_DATA=[
+ ['Aurora Wolves','AUR',0x2057ad,0xd7e9ff],['Canyon Rattlers','CAN',0x9e3b27,0xf2c66d],['Cedar Hawks','CED',0x196b55,0xd5f2e6],['Copper Comets','COP',0x884a24,0xf3bd63],
+ ['Desert Scorpions','DES',0xb23b28,0xffd66e],['Glacier Foxes','GLA',0x267d9d,0xe3fbff],['Harbor Orcas','HAR',0x123764,0xb7d7ff],['Iron Peaks','IRO',0x4b5565,0xc7d2df],
+ ['Juniper Jacks','JUN',0x276342,0xd1e8a4],['Lake Lions','LAK',0x2257a0,0xf0c24b],['Mesa Mustangs','MES',0x8b2f3e,0xffd4bd],['Northstar Owls','NOR',0x293d68,0x9edcff],
+ ['Pine Pioneers','PIN',0x24704f,0xe5c96f],['Prairie Bison','PRA',0x6b4526,0xe7d0a8],['River Rapids','RIV',0x167b86,0xe1ffff],['Summit Stags','SUM',0x633f8d,0xe4c6ff],
+ ['Beacon Bears','BEA',0x8d3f26,0xf0d4a2],['Bluewater Storm','BLU',0x1e4b98,0xb7efff],['Crimson Coyotes','CRI',0xa51f39,0xffd0db],['Driftwood Dragons','DRI',0x466b33,0xe1d18a],
+ ['Emerald Eagles','EME',0x14715e,0xe2c469],['Frost Falcons','FRO',0x427baf,0xe6f4ff],['Golden Gators','GOL',0x8a6a13,0xe9f0b5],['Highpoint Hornets','HIG',0x514b85,0xf3d755],
+ ['Island Ignition','ISL',0x0d7880,0xff7c57],['Keystone Knights','KEY',0x333e53,0xd3c58f],['Lighthouse Lynx','LIG',0x255c94,0xffe6a1],['Mountain Mammoths','MOU',0x684d3c,0xd7c3b4],
+ ['Redrock Ravens','RED',0x5d315f,0xd8b4ef],['Silver Sparks','SIL',0x526372,0xc7f1ff],['Thunder Turtles','THU',0x367a45,0xc3ee5c],['Westwind Wranglers','WES',0x9a4f24,0xffddaa]
+];
+const FR_FIRST_NAMES=['Aiden','Amari','Andre','Ashton','Blake','Cameron','Caleb','Carter','Darius','Devin','Dylan','Elijah','Elliot','Emerson','Evan','Gabriel','Grant','Isaiah','Jalen','Jordan','Kai','Logan','Malik','Marcus','Mason','Micah','Noah','Owen','Parker','Quincy','Rafael','Riley','Sam','Tariq','Toby','Xavier','Zane','Jace','Miles','Rowan'];
+const FR_LAST_NAMES=['Adams','Bennett','Brooks','Carter','Cole','Cruz','Davis','Ellis','Foster','Garcia','Gray','Hayes','Hill','Howard','Jackson','James','Jenkins','Kelly','King','Lane','Lewis','Long','Martin','Miller','Moore','Morgan','Nelson','Parker','Perry','Price','Reed','Rivera','Ross','Scott','Stewart','Taylor','Turner','Ward','White','Young'];
+const FR_ROSTER_COUNTS={QB:3,RB:4,WR:7,TE:3,OL:9,DL:9,LB:7,CB:6,S:5};
+const FR={
+ save:null,view:'hub',inGame:false,currentMatch:null,notice:'',playerMap:new Map(),saveError:''
+};
+function frMakePlayer(n,pos,teamId=null,rookie=false){
+ const rng=seeded((n+1)*7919+(rookie?1207:271)+(FR.save?.year||1)*97);
+ const first=FR_FIRST_NAMES[n%FR_FIRST_NAMES.length],last=FR_LAST_NAMES[Math.floor(n/FR_FIRST_NAMES.length)%FR_LAST_NAMES.length];
+ const overall=57+Math.floor(rng()*37),potential=Math.min(99,overall+Math.floor(rng()*13));
+ return{id:(rookie?'D':'P')+(FR.save?.year||1)+'-'+n,name:first+' '+last,position:pos,overall,potential,age:rookie?20+Math.floor(rng()*4):22+Math.floor(rng()*12),teamId,salary:Math.round(100+overall*12),experience:rookie?0:Math.max(0,Math.floor(rng()*8))};
+}
+function frTeamId(i){return't'+i}
+function frTeam(save,id){return save?.teams?.find(t=>t.id===id)||null}
+function frPlayer(id){return FR.playerMap.get(id)||null}
+function frRebuildPlayerMap(){FR.playerMap=new Map((FR.save?.players||[]).map(p=>[p.id,p]))}
+function frRosterPlayers(save,teamId){const team=frTeam(save,teamId);return(team?.roster||[]).map(frPlayer).filter(Boolean)}
+function frTeamOverall(save,teamId){const players=frRosterPlayers(save,teamId);return players.length?Math.round(players.reduce((n,p)=>n+p.overall,0)/players.length):70}
+function frMakeSchedule(save){
+ const ring=save.teams.map(t=>t.id),rounds=[];
+ for(let week=0;week<31;week++){
+  const games=[];
+  for(let i=0;i<ring.length/2;i++){
+   let home=ring[i],away=ring[ring.length-1-i];
+   if(home===save.userTeam||away===save.userTeam)home=save.userTeam,away=home===ring[i]?ring[ring.length-1-i]:ring[i];
+   else if((week+i)%2){const swap=home;home=away;away=swap}
+   games.push({home,away,played:false});
+  }
+  rounds.push(games);const last=ring.pop();ring.splice(1,0,last);
+ }
+ return rounds.slice(0,17)
+}
+function frCreateSave(teamId){
+ const teams=FR_TEAM_DATA.map((row,i)=>({id:frTeamId(i),name:row[0],abbr:row[1],conference:i<16?'Aurora':'Summit',division:['North','East','South','West'][Math.floor((i%16)/4)],primary:row[2],accent:row[3],roster:[],wins:0,losses:0,ties:0,pointsFor:0,pointsAgainst:0,training:0}));
+ const players=[];
+ teams.forEach((team,ti)=>{
+  for(const [pos,count] of Object.entries(FR_ROSTER_COUNTS))for(let j=0;j<count;j++){
+   const p=frMakePlayer(ti*53+team.roster.length,pos,team.id,false);team.roster.push(p.id);players.push(p);
+  }
+ });
+ const prospects=[];
+ for(let i=0;i<FR_PROSPECT_COUNT;i++){const p=frMakePlayer(i,'QB',null,true);p.position=['QB','RB','WR','TE','OL','DL','LB','CB','S'][i%9];prospects.push(p.id);players.push(p)}
+ FR.save={version:1,year:1,week:0,stage:'draft',userTeam:teamId,credits:5000,teams,players,prospects,schedule:[],draft:{pickIndex:0,order:[],picks:[]},playoffSeeds:null,playoffWinners:[],playoffRound:0,roundState:null,champion:null,history:[],createdAt:Date.now()};
+ frRebuildPlayerMap();FR.save.teams.forEach(t=>t.overall=frTeamOverall(FR.save,t.id));FR.save.draft.order=FR.save.teams.slice().sort((a,b)=>a.overall-b.overall).map(t=>t.id);FR.view='draft';FR.notice='The franchise begins with 1,600 fictional draft prospects. Make your first pick.';
+ frSave();frDraftAdvance();frRender();
+}
+function frSave(){
+ if(!FR.save)return true;
+ try{localStorage.setItem(FRANCHISE_KEY,JSON.stringify(FR.save));FR.saveError='';return true}
+ catch(err){FR.saveError='Save failed: browser storage is unavailable or full. Export/copy your save before closing.';console.error(FR.saveError,err);return false}
+}
+function frLoad(){
+ try{const raw=localStorage.getItem(FRANCHISE_KEY);if(!raw)return;const save=JSON.parse(raw);
+  if(save?.version===1&&Array.isArray(save.teams)&&Array.isArray(save.players)&&save.teams.length===32){FR.save=save;frRebuildPlayerMap()}
+ }catch(err){console.warn('Franchise save could not be loaded:',err);FR.saveError='The saved franchise could not be read.'}
+}
+function frStandings(conference){
+ return FR.save.teams.filter(t=>!conference||t.conference===conference).slice().sort((a,b)=>(b.wins+b.ties*.5)-(a.wins+a.ties*.5)||(b.pointsFor-b.pointsAgainst)-(a.pointsFor-a.pointsAgainst)||b.pointsFor-a.pointsFor)
+}
+function frApplyResult(save,homeId,awayId,homeScore,awayScore){
+ const home=frTeam(save,homeId),away=frTeam(save,awayId);if(!home||!away)return;
+ home.pointsFor+=homeScore;home.pointsAgainst+=awayScore;away.pointsFor+=awayScore;away.pointsAgainst+=homeScore;
+ if(homeScore>awayScore){home.wins++;away.losses++}else if(awayScore>homeScore){away.wins++;home.losses++}else{home.ties++;away.ties++}
+}
+function frSimGame(homeId,awayId){
+ const home=frTeam(FR.save,homeId),away=frTeam(FR.save,awayId),h=home.overall||frTeamOverall(FR.save,homeId),a=away.overall||frTeamOverall(FR.save,awayId);
+ const hs=Math.max(0,Math.round(20+(h-a)*.42+rr(-9,9))),as=Math.max(0,Math.round(19+(a-h)*.42+rr(-9,9)));
+ return hs===as?{home:homeId,away:awayId,homeScore:hs+1,awayScore:as}:{home:homeId,away:awayId,homeScore:hs,awayScore:as}
+}
+function frSimWeek(week){
+ const games=FR.save.schedule[week]||[];
+ for(const game of games){if(game.played)continue;if(game.home===FR.save.userTeam||game.away===FR.save.userTeam)continue;
+  const result=frSimGame(game.home,game.away);Object.assign(game,result,{played:true});frApplyResult(FR.save,result.home,result.away,result.homeScore,result.awayScore)}
+}
+function frPickPlayer(teamId,playerId){
+ const save=FR.save,p=frPlayer(playerId);if(!p||!save.prospects.includes(playerId))return false;
+ p.teamId=teamId;const team=frTeam(save,teamId);team.roster.push(p.id);save.prospects=save.prospects.filter(id=>id!==p.id);
+ team.overall=frTeamOverall(save,teamId);save.draft.picks.push({teamId,playerId,round:Math.floor(save.draft.pickIndex/32)+1,pick:save.draft.pickIndex+1});return true
+}
+function frBestProspect(teamId){
+ const roster=frRosterPlayers(FR.save,teamId),needs=Object.keys(FR_ROSTER_COUNTS).map(pos=>[pos,Math.max(0,(FR_ROSTER_COUNTS[pos]||1)-roster.filter(p=>p.position===pos).length)]).sort((a,b)=>b[1]-a[1]);
+ const needMap=new Map(needs.map(([pos,n])=>[pos,n]));
+ return FR.save.prospects.map(id=>frPlayer(id)).filter(Boolean).sort((a,b)=>(b.overall+(needMap.get(b.position)||0)*2)-(a.overall+(needMap.get(a.position)||0)*2))[0]
+}
+function frDraftAdvance(){
+ const save=FR.save;if(!save||save.stage!=='draft')return;
+ while(save.draft.pickIndex<224){
+  const round=Math.floor(save.draft.pickIndex/32),slot=save.draft.pickIndex%32;
+  const order=round%2?save.draft.order.slice().reverse():save.draft.order;
+  const teamId=order[slot];
+  if(teamId===save.userTeam){FR.view='draft';frSave();return}
+  const p=frBestProspect(teamId);if(!p)break;
+  frPickPlayer(teamId,p.id);save.draft.pickIndex++;
+ }
+ if(save.draft.pickIndex>=224){
+  save.stage='regular';save.week=0;save.schedule=frMakeSchedule(save);FR.view='home';FR.notice='Draft complete. Your 17-game regular season is ready.';
+ }
+ frSave()
+}
+function frOpenDraft(){
+ const save=FR.save;if(!save||save.stage!=='draft')return;
+ frDraftAdvance();FR.view=save.stage==='draft'?'draft':'home';frRender()
+}
+function frTeamCanvasMap(team){
+ const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');
+ g.fillStyle='#'+team.primary.toString(16).padStart(6,'0');g.fillRect(0,0,256,128);g.strokeStyle='#'+team.accent.toString(16).padStart(6,'0');g.lineWidth=8;g.strokeRect(5,5,246,118);
+ g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='900 72px Arial';g.fillText(team.abbr,128,64);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;return tex
+}
+const FR_DEFAULT_LOOK={home:{...TEAM.home},away:{...TEAM.away}};
+function frApplyTeamLook(side,team){
+ if(!team)return;const t=TEAM[side];
+ if(t.jersey.map)t.jersey.map.dispose();if(t.pants.map)t.pants.map.dispose();
+ t.jersey.map=makeFabricMap(team.primary,team.accent);t.jersey.color.setHex(0xffffff);t.jersey.needsUpdate=true;
+ t.pants.map=makeFabricMap(team.accent,team.primary);t.pants.color.setHex(0xffffff);t.pants.needsUpdate=true;
+ t.helmet.color.setHex(team.primary);t.stripe.color.setHex(team.accent);t.sock.color.setHex(team.accent);t.gloveAccent.color.setHex(team.accent);
+ if(t.patch.map)t.patch.map.dispose();t.patch.map=frTeamCanvasMap(team);t.patch.needsUpdate=true;
+}
+function frRestoreLooks(){
+ for(const side of ['home','away']){const t=TEAM[side],o=FR_DEFAULT_LOOK[side];
+  if(t.jersey.map)t.jersey.map.dispose();if(t.pants.map)t.pants.map.dispose();
+  t.jersey.map=makeFabricMap(o.jerseyHex,o.accentHex);t.jersey.color.setHex(0xffffff);
+  t.pants.map=makeFabricMap(o.pantsHex,o.accentHex);t.pants.color.setHex(0xffffff);
+  t.helmet.color.setHex(o.helmetHex);t.stripe.color.setHex(o.accentHex);t.sock.color.setHex(o.sockHex);t.gloveAccent.color.setHex(o.accentHex);
+  if(t.patch.map)t.patch.map.dispose();t.patch.map=makeTeamPatch(side).map;t.patch.needsUpdate=true;
+ }
+}
+function frApplyLooks(userId,opponentId){frApplyTeamLook('home',frTeam(FR.save,userId));frApplyTeamLook('away',frTeam(FR.save,opponentId))}
+function franchiseLabels(){
+ if(FR.inGame&&FR.save){return{home:frTeam(FR.save,FR.save.userTeam)?.abbr||'HOME',away:frTeam(FR.save,FR.currentMatch?.opponentId)?.abbr||'AWAY'}}
+ return{home:'ET',away:'CPU'}
+}
+function frShow(){
+ $('overlay').style.display='none';$('franchiseOverlay').style.display='flex';frRender()
+}
+function frTeamOptions(){
+ return FR_TEAM_DATA.map((t,i)=>`<option value="${frTeamId(i)}">${t[0]} — ${i<16?'Aurora':'Summit'} Conference</option>`).join('')
+}
+function frRender(){
+ const host=$('franchiseContent');if(!host)return;
+ if(!FR.save||FR.view==='hub'){
+  host.innerHTML=`<div class="franchiseHead"><h2>GRIDIRON FRANCHISE</h2><button data-fr-action="close">BACK</button></div>
+   <p class="franchiseNote">32 original teams · 1,700 fictional draft prospects · 17 regular-season games · playoffs and the Gridiron Championship. Rewards are virtual credits only.</p>
+   <div class="franchiseGrid"><div class="franchiseCard"><h3>START A NEW FRANCHISE</h3><label for="franchiseTeam">CHOOSE YOUR TEAM</label><select class="franchiseSelect" id="franchiseTeam">${frTeamOptions()}</select><div class="franchiseActions"><button class="primary" data-fr-action="new">CREATE TEAM &amp; ENTER DRAFT</button></div></div>
+   <div class="franchiseCard"><h3>YOUR SAVE</h3><p>${FR.save?`${frTeam(FR.save,FR.save.userTeam)?.name||'Your team'} · Season ${FR.save.year} · ${FR.save.stage.toUpperCase()}`:'No franchise save yet.'}</p><div class="franchiseActions">${FR.save?'<button class="primary" data-fr-action="continue">CONTINUE SAVED FRANCHISE</button>':''}<button data-fr-action="quick">BACK TO QUICK PLAY</button></div>${FR.saveError?`<div class="franchiseStatus">${FR.saveError}</div>`:''}</div></div>`;
+  return
+ }
+ const save=FR.save,user=frTeam(save,save.userTeam),record=`${user.wins}-${user.losses}${user.ties?'-'+user.ties:''}`;
+ if(FR.view==='draft'){frRenderDraft(host);return}
+ if(FR.view==='roster'){frRenderRoster(host);return}
+ if(FR.view==='standings'){frRenderStandings(host);return}
+ let nextText='',playAction='play',playLabel='PLAY WEEK 1';
+ if(save.stage==='draft'){nextText='Your team is on the clock. Select a prospect to draft.';playAction='draft';playLabel='CONTINUE DRAFT';}
+ else if(save.stage==='regular'){
+  const game=(save.schedule[save.week]||[]).find(m=>m.home===save.userTeam||m.away===save.userTeam);
+  const opponent=game&&frTeam(save,game.home===save.userTeam?game.away:game.home);
+  nextText=save.week<17?`Week ${save.week+1} of 17 · Next opponent: ${opponent?.name||'—'}`:'Regular season complete. Playoffs are next.';
+  playAction=save.week<17?'play':'continue';playLabel=save.week<17?`PLAY WEEK ${save.week+1}`:'VIEW PLAYOFFS';
+ }else if(save.stage==='playoffs'){
+  const state=frPreparePlayoffRound(),match=state?.matches.find(m=>(m.home===save.userTeam||m.away===save.userTeam)&&!state.results[m.id]);
+  nextText=state?.round===3?'GRIDIRON CHAMPIONSHIP':`Playoffs · ${['Wild Card','Divisional Round','Conference Championship','Gridiron Championship'][state?.round||0]}`;
+  if(match){const opponent=frTeam(save,match.home===save.userTeam?match.away:match.home);nextText+=` · vs ${opponent?.name||'opponent'}`;playAction='playoff-game';playLabel=state.round===3?'PLAY CHAMPIONSHIP':`PLAY ${['WILD CARD','DIVISIONAL ROUND','CONFERENCE FINAL'][state.round]}`}
+  else{playAction='advance-round';playLabel=state?.byes.includes(save.userTeam)?'ADVANCE PAST BYE':'SIMULATE / CONTINUE PLAYOFFS';if(state?.byes.includes(save.userTeam))nextText+=' · BYE WEEK'}
+ }else if(save.stage==='offseason'){
+  nextText=`Season ${save.year} complete · ${frTeam(save,save.champion)?.name||'Champion'} wins the Gridiron Championship.`;
+  playAction='new-season';playLabel='START NEXT SEASON & DRAFT';
+ }
+ const topStandings=frStandings(user.conference).slice(0,5).map((t,i)=>`<tr><td>${i+1}</td><td><span class="franchiseTeamMark" style="background:#${t.primary.toString(16).padStart(6,'0')}"></span>${t.name}</td><td>${t.wins}-${t.losses}${t.ties?'-'+t.ties:''}</td><td>${t.overall||frTeamOverall(save,t.id)}</td></tr>`).join('');
+ host.innerHTML=`<div class="franchiseHead"><h2>${user.name}</h2><button data-fr-action="close">EXIT</button></div>
+  <div class="franchiseStats"><div class="franchiseStat"><b>${save.year}</b><small>SEASON</small></div><div class="franchiseStat"><b>${save.stage==='regular'?Math.min(17,save.week+1):save.stage==='playoffs'?'PO':'OFF'}</b><small>WEEK / STAGE</small></div><div class="franchiseStat"><b>${record}</b><small>RECORD</small></div><div class="franchiseStat"><b>${save.credits.toLocaleString()}</b><small>TEAM CREDITS</small></div></div>
+  <div class="franchiseHomeGrid"><div class="franchiseCard"><h3>FRANCHISE DESK</h3><div class="franchiseStatus">${FR.notice||nextText}${FR.saveError?'<br>'+FR.saveError:''}</div><p>${nextText}</p>  <div class="franchiseActions"><button class="primary" data-fr-action="${playAction}">${playLabel}</button><button data-fr-action="roster">ROSTER &amp; TRAINING</button><button data-fr-action="standings">FULL STANDINGS</button><button data-fr-action="upgrade">UPGRADE FACILITY</button></div><p class="franchiseNote">Earn 500 credits for a win and 200 for a loss. Spend credits on player training. Credits have no real-money value.</p></div>
+  <div class="franchiseCard"><h3>${user.conference.toUpperCase()} CONFERENCE</h3><div class="franchiseTableWrap"><table class="franchiseTable"><thead><tr><th>SEED</th><th>TEAM</th><th>W-L</th><th>OVR</th></tr></thead><tbody>${topStandings}</tbody></table></div><div class="franchiseActions"><button data-fr-action="save">SAVE FRANCHISE</button></div></div></div>
+  <div class="franchiseFooter"><span>${user.division} Division · Training facility level ${user.training}</span><span>${save.players.length.toLocaleString()} player records · ${save.prospects.length.toLocaleString()} available prospects</span></div>`;
+}
+function frRenderDraft(host){
+ const save=FR.save,index=save.draft.pickIndex,round=Math.floor(index/32)+1,pick=index+1,team=frTeam(save,save.userTeam);
+ const positions=['ALL','QB','RB','WR','TE','OL','DL','LB','CB','S'];
+ host.innerHTML=`<div class="franchiseHead"><h2>ROOKIE DRAFT · ROUND ${round}</h2><button data-fr-action="home">FRANCHISE HOME</button></div>
+  <div class="franchiseStatus">Pick ${pick} of 224 · ${team.name} is on the clock · ${save.prospects.length.toLocaleString()} prospects available</div>
+  <div class="franchiseGrid"><div class="franchiseCard"><h3>SCOUTING BOARD</h3><input id="frProspectSearch" class="franchiseInput" placeholder="Search fictional players or positions"><select id="frPositionFilter" class="franchiseSelect">${positions.map(p=>`<option>${p}</option>`).join('')}</select><select id="frProspectList" class="franchiseSelect franchiseProspectList" size="12"></select><div class="franchiseActions"><button class="primary" data-fr-action="make-pick">DRAFT SELECTED PLAYER</button></div></div>
+  <div class="franchiseCard"><h3>PROSPECT REPORT</h3><div id="frProspectDetails" class="franchiseStatus">Choose a player to view the scouting report.</div><p class="franchiseNote">Draft order snakes each round. CPU teams select by roster need and player rating.</p></div></div>`;
+ frFillProspectList()
+}
+function frFillProspectList(){
+ const list=$('frProspectList');if(!list||!FR.save)return;
+ const query=($('frProspectSearch')?.value||'').trim().toLowerCase(),position=$('frPositionFilter')?.value||'ALL';
+ const matches=FR.save.prospects.map(frPlayer).filter(p=>p&&(position==='ALL'||p.position===position)&&(!query||`${p.name} ${p.position}`.toLowerCase().includes(query))).sort((a,b)=>b.overall-a.overall);
+ list.innerHTML=matches.map(p=>`<option value="${p.id}">${p.position} · OVR ${p.overall} · POT ${p.potential} · ${p.name}</option>`).join('');
+ if(matches.length){list.selectedIndex=0;frShowProspect()}
+}
+function frShowProspect(){
+ const p=frPlayer($('frProspectList')?.value);const host=$('frProspectDetails');if(!host||!p)return;
+ host.innerHTML=`<b>${p.name}</b><br>${p.position} · Overall ${p.overall} · Potential ${p.potential}<br>Age ${p.age} · Undrafted · Estimated salary ${p.salary} credits`;
+}
+function frRenderRoster(host){
+ const save=FR.save,team=frTeam(save,save.userTeam),players=frRosterPlayers(save,team.id).sort((a,b)=>a.position.localeCompare(b.position)||b.overall-a.overall);
+ host.innerHTML=`<div class="franchiseHead"><h2>${team.name} · ROSTER</h2><button data-fr-action="home">FRANCHISE HOME</button></div><div class="franchiseStatus">Training costs 350 credits per player and adds one overall point, up to 99. Current credits: ${save.credits.toLocaleString()}.</div>
+  <div class="franchiseTableWrap"><table class="franchiseTable"><thead><tr><th>POS</th><th>PLAYER</th><th>OVR</th><th>POT</th><th>AGE</th><th>TRAIN</th></tr></thead><tbody>${players.map(p=>`<tr><td>${p.position}</td><td>${p.name}</td><td>${p.overall}</td><td>${p.potential}</td><td>${p.age}</td><td><button data-fr-train="${p.id}" ${p.overall>=99?'disabled':''}>350 CR</button></td></tr>`).join('')}</tbody></table></div><p class="franchiseNote">${players.length} players · ${team.overall} team overall · ${save.prospects.length.toLocaleString()} draft prospects remain.</p>`;
+}
+function frRenderStandings(host){
+ const conferences=['Aurora','Summit'];
+ host.innerHTML=`<div class="franchiseHead"><h2>LEAGUE STANDINGS</h2><button data-fr-action="home">FRANCHISE HOME</button></div><div class="franchiseGrid">${conferences.map(conf=>`<div class="franchiseCard"><h3>${conf.toUpperCase()} CONFERENCE</h3><div class="franchiseTableWrap"><table class="franchiseTable"><thead><tr><th>#</th><th>TEAM / DIVISION</th><th>W-L</th><th>PF</th><th>PA</th></tr></thead><tbody>${frStandings(conf).map((t,i)=>`<tr><td>${i+1}</td><td><span class="franchiseTeamMark" style="background:#${t.primary.toString(16).padStart(6,'0')}"></span>${t.name}<br><small>${t.division} Division</small></td><td>${t.wins}-${t.losses}${t.ties?'-'+t.ties:''}</td><td>${t.pointsFor}</td><td>${t.pointsAgainst}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}</div>`;
+}
+function frPlayoffSeeds(){
+ return{Aurora:frStandings('Aurora').slice(0,7).map((t,i)=>({id:t.id,seed:i+1})),Summit:frStandings('Summit').slice(0,7).map((t,i)=>({id:t.id,seed:i+1}))}
+}
+function frBuildRound(save,round){
+ const matches=[],byes=[];
+ if(round===0){
+  for(const conf of ['Aurora','Summit']){const s=save.playoffSeeds[conf];byes.push(s[0].id);[[1,6],[2,5],[3,4]].forEach((pair,i)=>matches.push({id:`po-${round}-${conf}-${i}`,conference:conf,home:s[pair[0]].id,away:s[pair[1]].id}))}
+ }else if(round===3){
+  const a=save.playoffWinners[2]?.Aurora||[],b=save.playoffWinners[2]?.Summit||[];
+  if(a.length&&b.length)matches.push({id:`po-${round}-final`,conference:'Final',home:a[0],away:b[0]});
+ }else{
+  for(const conf of ['Aurora','Summit']){
+   const prior=save.playoffWinners[round-1]?.[conf]||[];
+   const seeded=prior.map(id=>({id,seed:save.playoffSeeds[conf].find(s=>s.id===id)?.seed||8})).sort((a,b)=>a.seed-b.seed);
+   if(round===1&&seeded.length===4){matches.push({id:`po-${round}-${conf}-0`,conference:conf,home:seeded[0].id,away:seeded[3].id});matches.push({id:`po-${round}-${conf}-1`,conference:conf,home:seeded[1].id,away:seeded[2].id})}
+   else if(round===2&&seeded.length===2)matches.push({id:`po-${round}-${conf}-0`,conference:conf,home:seeded[0].id,away:seeded[1].id})
+  }
+ }
+ return{matches,byes}
+}
+function frPreparePlayoffRound(){
+ const save=FR.save;if(!save||save.stage!=='playoffs')return null;
+ if(save.roundState)return save.roundState;
+ const round=save.playoffRound,built=frBuildRound(save,round),state={round,matches:built.matches,byes:built.byes,results:{}};
+ for(const m of state.matches){if(m.home===save.userTeam||m.away===save.userTeam)continue;state.results[m.id]=frSimGame(m.home,m.away)}
+ save.roundState=state;frSave();return state
+}
+function frFinalizeRound(){
+ const save=FR.save,state=save?.roundState;if(!state)return;
+ for(const m of state.matches)if(!state.results[m.id])state.results[m.id]=frSimGame(m.home,m.away);
+ const winners={Aurora:[],Summit:[]};state.byes.forEach(id=>{const t=frTeam(save,id);if(t)winners[t.conference].push(id)});
+ for(const m of state.matches){const r=state.results[m.id];if(!r)continue;const winner=r.homeScore>=r.awayScore?r.home:r.away;
+  if(m.conference==='Final'){save.champion=winner;save.stage='offseason';const champ=frTeam(save,winner);FR.notice=`${champ?.name||'A champion'} wins the Gridiron Championship!`;if(winner===save.userTeam)save.credits+=2500;save.roundState=null;frSave();return}
+  winners[m.conference].push(winner)
+ }
+ save.playoffWinners[state.round]=winners;save.playoffRound++;save.roundState=null;
+ if(!winners.Aurora.includes(save.userTeam)&&!winners.Summit.includes(save.userTeam)){
+  while(save.stage==='playoffs'){frPreparePlayoffRound();frFinalizeRound()}
+  if(!FR.notice.includes('Championship'))FR.notice=`Season complete. ${frTeam(save,save.champion)?.name||'A CPU team'} wins the Gridiron Championship.`
+ }else FR.notice=`Playoff round complete. ${frTeam(save,save.userTeam)?.name} advances.`
+ frSave()
+}
+function frBeginPlayoffs(){
+ const save=FR.save;save.stage='playoffs';save.playoffRound=0;save.playoffSeeds=frPlayoffSeeds();save.playoffWinners=[];save.roundState=null;
+ const qualified=[...save.playoffSeeds.Aurora,...save.playoffSeeds.Summit].some(t=>t.id===save.userTeam);
+ FR.notice=qualified?'Your team made the playoffs. Win every game on your path to the Gridiron Championship.':'The regular season is over. Your team missed the playoffs.';
+ if(!qualified){while(save.stage==='playoffs'){frPreparePlayoffRound();frFinalizeRound()}}
+ frPreparePlayoffRound();frSave()
+}
+function frStartGame(opponentId,stage){
+ const save=FR.save;if(!save||!opponentId)return;
+ FR.inGame=true;FR.currentMatch={opponentId,stage,week:save.week,round:save.playoffRound};
+ frApplyLooks(save.userTeam,opponentId);$('franchiseOverlay').style.display='none';$('overlay').style.display='none';$('final').style.display='none';$('cpuBox').style.display='none';
+ G.mode='franchise';G.activeMode='offense';G.difficulty=$('setupDifficulty').value;G.weather=$('setupWeather').value;G.timeOfDay=$('setupTime').value;G.stadium=$('setupStadium').value;G.announcer=$('setupAnnouncer').value==='on';
+ G.q=1;G.clock=G.qlen;G.home=0;G.away=0;G.down=1;G.toGo=10;G.ballYd=25;G.firstYd=35;G.los=yd2x(25);G.stamina=100;G.playClock=25;G.phase='menu';
+ applyVisualQuality($('setupGraphics').value);setWeather(G.weather);setTimeOfDay(G.timeOfDay);setStadium(G.stadium);$('modeTag').style.display='block';$('modeTag').textContent=`${frTeam(save,save.userTeam).abbr} FRANCHISE · ${frTeam(save,opponentId).abbr}`;
+ initAudio();drawJumbo();setBug();startSeries(25);$('help').style.display='block';setTimeout(()=>{if(G.phase!=='live')$('help').style.display='none'},9000)
+}
+function frStartWeeklyGame(){
+ const save=FR.save,week=save.week,game=(save.schedule[week]||[]).find(m=>m.home===save.userTeam||m.away===save.userTeam);
+ if(!game){FR.notice='No game was found for this week. Save the franchise and try again.';frRender();return}
+ frSimWeek(week);FR.currentRegularGame=game;
+ frStartGame(game.home===save.userTeam?game.away:game.home,'regular')
+}
+function frAwardUserResult(opponentId,userScore,opponentScore,stage,round){
+ const save=FR.save,userId=save.userTeam;
+ if(stage==='regular'){
+  const game=FR.currentRegularGame;if(!game)return;
+  const userHome=game.home===userId,homeScore=userHome?userScore:opponentScore,awayScore=userHome?opponentScore:userScore;
+  Object.assign(game,{played:true,homeScore,awayScore});frApplyResult(save,game.home,game.away,homeScore,awayScore);
+ }else{
+  const state=save.roundState,match=state?.matches.find(m=>(m.home===userId||m.away===userId)&&!state.results[m.id]);
+  if(match)state.results[match.id]={home:match.home,away:match.away,homeScore:match.home===userId?userScore:opponentScore,awayScore:match.home===userId?opponentScore:userScore};
+ }
+ const win=userScore>opponentScore,draw=userScore===opponentScore,reward=win?500:draw?300:200;
+ save.credits+=reward;if(stage==='regular'&&save.week===0)save.credits+=100;
+ save.history.push({year:save.year,stage,week:stage==='regular'?save.week+1:round+1,opponentId,userScore,opponentScore,reward});
+ FR.notice=`${win?'WIN':draw?'TIE':'LOSS'} ${userScore}-${opponentScore} · Earned ${reward} franchise credits.`;
+ FR.inGame=false;FR.currentMatch=null;FR.currentRegularGame=null;G.phase='menu';G.home=userScore;G.away=opponentScore;gameTimers.length=0;setPaused(false);hidePlaycall();$('defPlaycall').classList.remove('show');frRestoreLooks();
+ if(stage==='regular'){
+  frSimWeek(save.week);save.week++;
+  if(save.week>=17){frBeginPlayoffs();if(save.stage==='offseason')FR.notice+=` Final record: ${frTeam(save,userId).wins}-${frTeam(save,userId).losses}.`}
+ }else frFinalizeRound();
+ frSave();$('modeTag').style.display='none';$('help').style.display='none';frShow()
+}
+function finishFranchiseGame(){
+ const match=FR.currentMatch;if(!match||!FR.save)return;
+ const userScore=G.home,opponentScore=G.away;frAwardUserResult(match.opponentId,userScore,opponentScore,match.stage,match.round)
+}
+function frStartNextSeason(){
+ const save=FR.save;save.year++;save.week=0;save.stage='draft';save.champion=null;save.playoffSeeds=null;save.playoffWinners=[];save.roundState=null;save.playoffRound=0;
+ const nextDraftOrder=save.teams.slice().sort((a,b)=>(a.wins+a.ties*.5)-(b.wins+b.ties*.5)||a.overall-b.overall).map(t=>t.id);
+ save.teams.forEach(t=>{t.wins=0;t.losses=0;t.ties=0;t.pointsFor=0;t.pointsAgainst=0;t.roster.forEach(id=>{const p=frPlayer(id);if(p){p.age++;if(p.overall<p.potential&&Math.random()<Math.min(.8,.30+t.training*.04))p.overall++;}});t.overall=frTeamOverall(save,t.id)});
+ const active=new Set(save.teams.flatMap(t=>t.roster));save.players=save.players.filter(p=>active.has(p.id));save.prospects=[];
+ const start=save.year*10000;
+ for(let i=0;i<FR_PROSPECT_COUNT;i++){const p=frMakePlayer(start+i,'QB',null,true);p.position=['QB','RB','WR','TE','OL','DL','LB','CB','S'][i%9];save.prospects.push(p.id);save.players.push(p)}
+ frRebuildPlayerMap();save.draft={pickIndex:0,order:nextDraftOrder,picks:[]};FR.notice=`Season ${save.year}: scout the new class and make seven draft picks.`;FR.view='draft';frSave();frDraftAdvance();frRender()
+}
+function frTrainPlayer(playerId){
+ const save=FR.save,p=frPlayer(playerId);if(!p||p.teamId!==save.userTeam||p.overall>=99)return;
+ if(save.credits<350){FR.notice='Not enough credits. Win games to earn training funds.';frRenderRoster($('franchiseContent'));return}
+ save.credits-=350;p.overall=Math.min(99,p.overall+1);const team=frTeam(save,save.userTeam);team.overall=frTeamOverall(save,team.id);FR.notice=`${p.name} improved to ${p.overall} overall.`;frSave();frRenderRoster($('franchiseContent'))
+}
+function frHandleAction(action){
+ if(action==='close'){frRestoreLooks();FR.view='hub';$('franchiseOverlay').style.display='none';$('overlay').style.display='flex';return}
+ if(action==='quick'){frRestoreLooks();FR.view='hub';$('franchiseOverlay').style.display='none';$('overlay').style.display='flex';return}
+ if(action==='new'){frCreateSave($('franchiseTeam').value);return}
+ if(action==='continue'){if(!FR.save)return;FR.view=FR.save.stage==='draft'?'draft':'home';if(FR.save.stage==='draft')frDraftAdvance();frShow();return}
+ if(action==='home'){FR.view='home';frRender();return}
+ if(action==='roster'){FR.view='roster';frRender();return}
+ if(action==='standings'){FR.view='standings';frRender();return}
+ if(action==='save'){frSave();FR.notice=FR.saveError||'Franchise saved on this device.';frRender();return}
+ if(action==='draft'){frOpenDraft();return}
+ if(action==='make-pick'){
+  const id=$('frProspectList')?.value;if(!id||!frPickPlayer(FR.save.userTeam,id)){FR.notice='Choose an available prospect first.';frRenderDraft($('franchiseContent'));return}
+  FR.save.draft.pickIndex++;FR.notice='Draft selection recorded.';frDraftAdvance();frRender();return
+ }
+ if(action==='play'){
+  if(FR.save.stage==='draft'){frOpenDraft();return}
+  if(FR.save.stage==='regular'&&FR.save.week<17){frStartWeeklyGame();return}
+  if(FR.save.stage==='regular'&&FR.save.week>=17){frBeginPlayoffs();frRender();return}
+ }
+ if(action==='playoff-game'){
+  const state=frPreparePlayoffRound(),match=state?.matches.find(m=>(m.home===FR.save.userTeam||m.away===FR.save.userTeam)&&!state.results[m.id]);
+  if(match)frStartGame(match.home===FR.save.userTeam?match.away:match.home,'playoffs');return
+ }
+ if(action==='advance-round'){frFinalizeRound();frRender();return}
+ if(action==='new-season'){frStartNextSeason();return}
+ if(action==='upgrade'){
+  const team=frTeam(FR.save,FR.save.userTeam),cost=600*(team.training+1);
+  if(FR.save.credits<cost){FR.notice='Not enough credits for a facility upgrade.'}
+  else{FR.save.credits-=cost;team.training++;FR.notice=`Training facility upgraded to level ${team.training}.`}
+  frSave();frRender();return
+ }
+}
+function frBindUI(){
+ frLoad();
+ $('franchiseOpen').onclick=()=>{FR.view='hub';frShow()};
+ $('franchiseContent').addEventListener('click',e=>{
+  const train=e.target.closest('[data-fr-train]');if(train){frTrainPlayer(train.dataset.frTrain);return}
+  const button=e.target.closest('[data-fr-action]');if(button)frHandleAction(button.dataset.frAction)
+ });
+ $('franchiseContent').addEventListener('input',e=>{if(e.target.id==='frProspectSearch')frFillProspectList()});
+ $('franchiseContent').addEventListener('change',e=>{if(e.target.id==='frPositionFilter')frFillProspectList();if(e.target.id==='frProspectList')frShowProspect()});
+}
 const SETTINGS_KEY='etFootball.settings.v010';
 function safeSelect(id,value){const el=$(id);if(!el)return;if([...el.options].some(o=>o.value===value))el.value=value;}
 function saveSettings(){
@@ -1491,6 +1882,7 @@ function loadSettings(){
  }catch(e){console.warn('Saved ET Football settings were ignored:',e)}
 }
 loadSettings();
+frBindUI();
 document.querySelectorAll('#setupDifficulty,#setupWeather,#setupTime,#setupStadium,#setupGraphics,#setupAnnouncer').forEach(el=>el.addEventListener('change',saveSettings));
 $('setupDifficulty').addEventListener('change',()=>document.querySelectorAll('[data-difficulty]').forEach(x=>x.classList.toggle('active',x.dataset.difficulty===$('setupDifficulty').value)));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{selectedMode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));saveSettings()}));
@@ -1500,6 +1892,7 @@ document.querySelectorAll('[data-pressure]').forEach(b=>b.addEventListener('clic
 $('setDefense').onclick=setDefenseAndReady;
 $('helpBtn').onclick=()=>{const h=$('help');h.style.display=h.style.display==='block'?'none':'block'};
 $('start').onclick=()=>{
+ FR.inGame=false;FR.currentMatch=null;frRestoreLooks();
  G.difficulty=$('setupDifficulty').value;G.weather=$('setupWeather').value;G.timeOfDay=$('setupTime').value;G.stadium=$('setupStadium').value;G.announcer=$('setupAnnouncer').value==='on';G.mode=selectedMode;G.activeMode=selectedMode==='defense'?'defense':'offense';saveSettings();
  applyVisualQuality($('setupGraphics').value);setWeather(G.weather);setTimeOfDay(G.timeOfDay);setStadium(G.stadium);
  $('overlay').style.display='none';$('modeTag').style.display='block';$('modeTag').textContent=G.activeMode==='defense'?'DEFENSE PRACTICE · CONTROL ET DEFENSE':G.mode==='both'?'BOTH WAYS · STARTING ON OFFENSE':'OFFENSE MODE · ET POSSESSION';
@@ -1565,6 +1958,6 @@ function frame(now){
   try{composer.render()}catch(err){console.warn('Post-processing disabled after renderer error:',err);try{composer.dispose?.()}catch(_){}composer=null;renderer.render(scene,camera)}
  }else renderer.render(scene,camera)}
 applyVisualQuality('medium');setAudioEnabled(audioEnabled);lineUp(null);drawJumbo();requestAnimationFrame(frame);
-window.__ET={G,P,B,AI,PHYSICS,FIXED_DT,get L(){return L},snap,choosePlay,showPlaycall,showDefensePlaycall,PLAYS,setPaused,applyVisualQuality,get visualQuality(){return visualQuality},setWeather,setTimeOfDay,setStadium,switchDefender,chooseCPURunTarget,debug(){return{players:ALL.length,contacts:PHYSICS.contacts,assignments:DEF.filter(d=>d.assignment).length,tendencies:AI.getTendencies(),fumbles:G.fumbles,fumbleRecoveries:G.fumbleRecoveries,visualQuality,mode:G.activeMode,weather:G.weather,stadium:G.stadium,fps:runtimeFPS,audioEnabled}}};
+window.__ET={G,P,B,AI,PHYSICS,FIXED_DT,get L(){return L},snap,choosePlay,showPlaycall,showDefensePlaycall,PLAYS,setPaused,applyVisualQuality,get visualQuality(){return visualQuality},setWeather,setTimeOfDay,setStadium,switchDefender,chooseCPURunTarget,franchiseDebug(){const s=FR.save;return{teamCount:s?.teams.length||0,playerCount:s?.players.length||0,availableProspects:s?.prospects.length||0,stage:s?.stage||null,week:s?.week||0,draftPick:s?.draft.pickIndex||0,scheduledWeeks:s?.schedule.length||0,franchiseActive:FR.inGame}},debug(){return{players:ALL.length,contacts:PHYSICS.contacts,assignments:DEF.filter(d=>d.assignment).length,tendencies:AI.getTendencies(),fumbles:G.fumbles,fumbleRecoveries:G.fumbleRecoveries,visualQuality,mode:G.activeMode,weather:G.weather,stadium:G.stadium,fps:runtimeFPS,audioEnabled}}};
 </script>
 </body></html>
