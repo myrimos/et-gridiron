@@ -349,6 +349,79 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
  .uiSettingsGrid{grid-template-columns:1fr}
  .uiSettingsPanel{max-height:calc(100vh - 24px);overflow:auto}
 }
+.franchiseStepbar{display:flex;align-items:center;gap:8px;margin:12px 0 16px}
+.franchiseStepbar span{flex:1;padding:9px 10px;border:1px solid var(--stroke-soft);border-radius:9px;background:#d9edff06;color:#8198ae;font-size:8px;font-weight:900;letter-spacing:1px;text-align:center}
+.franchiseStepbar span.active{border-color:var(--accent-lime);background:#d1ff5712;color:#f1f8ff}
+.franchiseTeamBuilder{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:14px;align-items:stretch}
+.teamPickerPanel{min-width:0;padding:14px;border:1px solid var(--stroke-soft);border-radius:16px;background:#071321a6}
+.teamPickerTools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.teamPickerTools input,.teamPickerTools select{width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--stroke-soft);border-radius:9px;background:#07101b;color:#f3f8ff;font-size:10px}
+.teamPickerTools input{grid-column:1/3}
+.teamPickerGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-height:410px;overflow:auto;padding-right:3px}
+.teamPickerTile{display:flex;min-width:0;min-height:103px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;border:1px solid #d9edff17;border-radius:11px;background:linear-gradient(145deg,#102238,#091522);color:#eaf3fc;text-align:center}
+.teamPickerTile:hover,.teamPickerTile[aria-pressed="true"]{border-color:var(--accent-lime);background:linear-gradient(145deg,#203747,#10241e);box-shadow:inset 0 0 0 1px #d1ff5722}
+.teamPickerTile strong{max-width:100%;overflow:hidden;color:#f0f7ff;font-size:8px;line-height:1.2;text-overflow:ellipsis}
+.teamPickerTile small{color:#8fa8bf;font-size:7px;letter-spacing:.6px}
+.teamLogo{display:inline-grid;place-items:center;flex:none;width:50px;height:50px;overflow:hidden;border:1px solid #ffffff44;border-radius:13px;background:linear-gradient(145deg,#ffffff10,#00000030);box-shadow:0 6px 17px #0005}
+.teamLogo svg{display:block;width:100%;height:100%}
+.teamPickerTile .teamLogo{width:54px;height:54px}
+.teamPickerCount{margin:8px 0 0;color:#91a7bc;font-size:8px}
+.teamPreviewPanel{position:relative;display:flex;min-height:100%;flex-direction:column;overflow:hidden;padding:18px;border:1px solid #c7e7ff42;border-radius:17px;background:radial-gradient(ellipse at 75% 15%,#ffffff18,transparent 36%),linear-gradient(145deg,#213a50,#0a1725 67%);box-shadow:inset 0 1px #ffffff18,0 12px 30px #0004}
+.teamPreviewPanel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(130deg,transparent 0 15px,#ffffff52 16px 18px,transparent 19px 32px);mask-image:linear-gradient(160deg,#000 0%,transparent 55%)}
+.teamPreviewBanner{position:relative;z-index:1;margin:-18px -18px 17px;padding:14px 18px;border-bottom:1px solid #ffffff20;background:linear-gradient(110deg,#ffffff24,#ffffff06);color:#fff;font-size:10px;font-weight:1000;letter-spacing:2px}
+.teamPreviewIdentity{position:relative;z-index:1;display:grid;grid-template-columns:130px 1fr;align-items:center;gap:14px}
+.teamPreviewIdentity .teamLogo{width:126px;height:126px;border-radius:23px}
+.teamPreviewIdentity h3{margin:0;color:#f6f9ff;font-size:clamp(18px,3vw,26px);line-height:1.1}
+.teamPreviewIdentity p{margin:7px 0;color:#b9c9d8;font-size:9px;letter-spacing:1px}
+.teamPreviewDetails{position:relative;z-index:1;display:grid;gap:8px;margin:17px 0;padding-top:13px;border-top:1px solid #ffffff24}
+.teamPreviewDetails div{display:flex;justify-content:space-between;gap:10px;color:#a8bbce;font-size:10px}
+.teamPreviewDetails b{color:#eef5fc;text-align:right}
+.teamSwatches{display:flex;gap:7px;align-items:center}
+.teamSwatches i{width:18px;height:18px;border:1px solid #ffffff77;border-radius:50%;box-shadow:0 2px 6px #0006}
+.teamPickerActions{position:relative;z-index:1;margin-top:auto}
+.teamPickerActions button{width:100%;min-height:45px;border-radius:11px;background:linear-gradient(100deg,#d1ff57,#efff9f);color:#071018;font-size:10px;font-weight:1000;letter-spacing:1px}
+.franchiseCustomGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:14px}
+.teamIdentityForm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.teamIdentityForm label{display:grid;gap:6px;color:#aabed2;font-size:8px;font-weight:900;letter-spacing:1px}
+.teamIdentityForm label.wide{grid-column:1/3}
+.teamIdentityForm input:not([type=color]),.teamIdentityForm select{width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--stroke-soft);border-radius:9px;background:#071321;color:#f5f8fc;font-size:11px}
+.teamIdentityForm input[type=color]{width:100%;height:39px;padding:3px;border:1px solid var(--stroke-soft);border-radius:9px;background:#071321}
+.logoChoiceGrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-height:154px;overflow:auto;padding:7px;border:1px solid var(--stroke-soft);border-radius:11px;background:#06101b}
+.logoChoice{display:grid;place-items:center;min-width:0;min-height:48px;padding:3px;border:1px solid #d9edff1a;border-radius:8px;background:#102238;color:#c5d5e5}
+.logoChoice .teamLogo{width:34px;height:34px;border:0;border-radius:7px}
+.logoChoice[aria-pressed="true"]{border-color:var(--accent-lime);background:#d1ff5716}
+.teamIdentityPreview{display:flex;min-height:100%;flex-direction:column;gap:12px}
+.customTeamHero{display:grid;justify-items:center;gap:7px;padding:15px;border:1px solid var(--stroke-soft);border-radius:14px;background:linear-gradient(145deg,#102238,#091522);text-align:center}
+.customTeamHero .teamLogo{width:140px;height:140px;border-radius:24px}
+.customTeamHero h3{margin:0;color:#f2f7ff;font-size:20px}
+.customTeamHero small{color:#a7bacd;font-size:9px;letter-spacing:1.2px}
+.uniformPreviewRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uniformMini{display:grid;justify-items:center;gap:7px;padding:12px 6px;border:1px solid var(--stroke-soft);border-radius:12px;background:#081421;color:#9eb3c8;font-size:8px;font-weight:900;letter-spacing:1px}
+.uniformMini svg{width:60px;height:64px}
+.identityNotice{min-height:22px;margin:8px 0;color:#b9c9d8;font-size:10px}
+.identityNotice.error{color:#ffb5ad}
+.teamBuilderFooter{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--stroke-soft)}
+.teamBuilderFooter button{border-radius:10px;background:#142a3e;border-color:var(--stroke-soft);color:#e5eff9}
+.teamBuilderFooter button.primary{background:linear-gradient(100deg,#d1ff57,#efff9f);color:#071018}
+.franchiseTeamBadge .teamLogo{width:100%;height:100%;border:0;border-radius:inherit}
+.franchiseTeamMark.teamLogo{width:26px;height:26px;margin-right:6px;border:0;border-radius:7px;vertical-align:middle}
+@media(max-width:760px){
+ .franchiseTeamBuilder,.franchiseCustomGrid{grid-template-columns:1fr}
+ .teamPreviewPanel{min-height:330px}
+ .teamPickerGrid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:330px}
+ .teamPreviewIdentity{grid-template-columns:96px 1fr}
+ .teamPreviewIdentity .teamLogo{width:92px;height:92px}
+ .teamPreviewIdentity h3{font-size:20px}
+ .teamIdentityPreview{min-height:auto}
+}
+@media(max-width:440px){
+ .franchiseStepbar{gap:4px}
+ .franchiseStepbar span{padding:8px 4px;font-size:7px}
+ .teamPickerGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .logoChoiceGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .teamBuilderFooter{flex-direction:column-reverse}
+ .teamBuilderFooter button{width:100%}
+}
 
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -1806,11 +1879,64 @@ const FR_TEAM_DATA=[
  ['Island Ignition','ISL',0x0d7880,0xff7c57],['Keystone Knights','KEY',0x333e53,0xd3c58f],['Lighthouse Lynx','LIG',0x255c94,0xffe6a1],['Mountain Mammoths','MOU',0x684d3c,0xd7c3b4],
  ['Redrock Ravens','RED',0x5d315f,0xd8b4ef],['Silver Sparks','SIL',0x526372,0xc7f1ff],['Thunder Turtles','THU',0x367a45,0xc3ee5c],['Westwind Wranglers','WES',0x9a4f24,0xffddaa]
 ];
+const FR_LOGO_MOTIFS=[
+ '<path d="M24 24 15 13l4 31 12 22 19 14 19-14 12-22 4-31-9 11-13-5-13 8-13-8z" fill="$A"/><path d="m31 43 13 3-7 9-9-4m41-8-13 3 7 9 9-4m-20 1-7 10 7 4 7-4z" fill="$P"/>',
+ '<path d="M25 57c-12-5-8-24 7-27 8-2 16 4 14 12-2 7-12 8-15 3-2-4 2-7 5-6m18-9 13-9 1 11 8 3-7 8-2 12-11 5-10-4" fill="none" stroke="$A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m71 26 6-7 2 10" fill="none" stroke="$A" stroke-width="4"/>',
+ '<path d="M17 59 39 31l-4 16 19-25-3 17 26-15-16 21 18-5-27 24-2-14-19 20 3-17z" fill="$A"/><path d="m23 66 23-19-4 12 24-18" fill="none" stroke="$P" stroke-width="4"/>',
+ '<path d="m50 17 6 19 20 1-16 12 6 20-16-12-16 12 6-20-16-12 20-1z" fill="$A"/><path d="M16 70 35 56m-9 22 21-16m3 10 19-14" stroke="$P" stroke-width="4" stroke-linecap="round"/>',
+ '<path d="M50 26c-12 0-19 8-19 18 0 9 8 15 19 15s19-6 19-15c0-10-7-18-19-18zm0 10 9 7-9 8-9-8z" fill="$A"/><path d="M33 36 20 26l-7 12 13 8m41-10 13-10 7 12-13 8M50 26c-2-12 8-17 17-17l-2 12" fill="none" stroke="$A" stroke-width="5" stroke-linejoin="round"/>',
+ '<path d="M25 20 44 31 50 24 56 31 75 20 69 55 50 77 31 55z" fill="$A"/><path d="m31 42 14 8-6 8-10-8m40-8-14 8 6 8 10-8m-21-3 7 6 7-6" fill="$P"/>',
+ '<path d="M21 31c15-13 32-12 48 0l11 12-14 21-16 13-16-13-14-21 11 4 10 11 9-4-10-12-19 4z" fill="$A"/><path d="M50 42c-8 9-10 17-1 25 6-6 10-13 1-25z" fill="$P"/>',
+ '<path d="m16 72 22-42 12 21 12-28 22 49z" fill="$A"/><path d="M27 75h46l-5 8H32zM38 52l5 8m18-3 5 7" stroke="$P" stroke-width="4" stroke-linecap="round"/>',
+ '<path d="m31 60 2-38 10 31 7-39 6 39 12-29 1 37-19 17z" fill="$A"/><path d="M39 62c-1 13 4 19 12 19s13-6 12-19" fill="$P"/><circle cx="45" cy="65" r="2" fill="$A"/><circle cx="57" cy="65" r="2" fill="$A"/>',
+ '<path d="M50 17 59 25 72 22 77 36 85 45 77 54 74 68 61 69 50 82 39 69 26 68 23 54 15 45 23 36 28 22 41 25z" fill="$A"/><path d="M34 43c5-7 11-7 16 0 5-7 11-7 16 0l-3 17-13 8-13-8z" fill="$P"/><circle cx="42" cy="48" r="3" fill="$A"/><circle cx="58" cy="48" r="3" fill="$A"/>',
+ '<path d="M24 31 50 18l26 13-9 35-17 16-17-16z" fill="$A"/><path d="M27 34 50 48l23-14M36 58l14-10 14 10M50 48v28" fill="none" stroke="$P" stroke-width="5" stroke-linejoin="round"/>',
+ '<path d="M24 36 17 20l22 10 11-13 11 13 22-10-7 16 4 20-13 18-17 9-17-9-13-18z" fill="$A"/><circle cx="40" cy="48" r="8" fill="$P"/><circle cx="60" cy="48" r="8" fill="$P"/><circle cx="40" cy="48" r="3" fill="$A"/><circle cx="60" cy="48" r="3" fill="$A"/>',
+ '<path d="M50 18 27 31l8 3-17 12 20 1-10 15 20-7 20 7-10-15 20-1-17-12 8-3z" fill="$A"/><path d="M50 26v43m-15-7 15-8 15 8" stroke="$P" stroke-width="4"/>',
+ '<path d="M22 39c0-13 12-20 28-20s28 7 28 20v26L50 81 22 65z" fill="$A"/><path d="M26 40c8-13 16-9 24 2 8-11 16-15 24-2M29 48l10 8-2 10m34-18-10 8 2 10M50 39v27" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M17 38c10-9 20-9 33 0 13-9 23-9 33 0l-10 8 9 8c-12 5-23 2-32-5-9 7-20 10-32 5l9-8z" fill="$A"/><path d="M15 66c11-10 23-10 35 0 12-10 24-10 35 0M22 76c10-7 19-7 28 0 9-7 18-7 28 0" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M50 25V14m0 11L33 18l-7-10m24 17 17-9 7-8M34 28 22 23m44 5 12-5M50 27l-13 19 13 24 13-24z" fill="$A" stroke="$A" stroke-width="5" stroke-linejoin="round"/><path d="M50 35 42 47l8 13 8-13z" fill="$P"/>',
+ '<path d="M18 45c0-14 14-24 32-24s32 10 32 24v24H18z" fill="$A"/><path d="M24 46c7-8 17-7 26 4 9-11 19-12 26-4M24 61h52M50 22v-9" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/><path d="M28 42 17 29m55 13 11-13" stroke="$A" stroke-width="5"/>',
+ '<path d="M20 39c8-14 25-17 39-12l21 8-17 7-12 8-12-3-7 12 1-14z" fill="$A"/><path d="m21 41-9-7 3 13-7 6 14 3m39-13 12 2-9 8m-14-8 8 3-10 7" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+ '<path d="M21 33c3-10 12-15 24-13l9 7 8-8c12-1 20 7 18 18l-8 5-3 20-18 17-20-11-8-20z" fill="$A"/><path d="M31 43 44 48l-8 7-8-4m41-8-13 5 8 7 8-4m-23-1 6 7-6 5" fill="$P"/>',
+ '<path d="M20 65 34 40l13 6 9-14 24 8-16 8-9 24-18 8z" fill="$A"/><path d="M24 30c12-12 24-9 31 1m-28 6 17 6m14 4 18 8" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M23 27 50 17l27 10-9 36-18 18-18-18z" fill="$A"/><path d="m30 42 14 5-8 8-9-5m43-8-14 5 8 8 9-5m-23 1 8 8 8-8" fill="$P"/><path d="m50 58 8 7-8 9-8-9z" fill="$A"/>',
+ '<path d="M17 36 43 43 37 26l15 10 17-15-5 22 20-3-17 16-19 19-20-19z" fill="$A"/><path d="m35 49 17 8 19-14M48 60l-10 11m20-11 9 10" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M17 43 34 23l12 16 7-22 7 22 12-16 11 22-16 25-17 12-17-12z" fill="$A"/><path d="M28 47h44m-35 8 13 12 13-12m-13-31v20" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M18 35 37 26l13 7 13-7 19 9-8 27-24 18-24-18z" fill="$A"/><path d="m31 47 10 5 9-5 9 5 10-5m-25 10 6 5 6-5m-6-10v9" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M19 54c4-8 12-13 22-14L50 20l9 20c12 2 20 7 22 15l-12 8-7 13H38l-8-13z" fill="$A"/><path d="M32 50h36m-24 8h12m-7-32 8 12" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M17 52 33 42 42 26l8 9 9-9 9 16 15 10-14 5-8 17-11-8-11 8-8-17z" fill="$A"/><path d="m41 37 9 7 9-7-3 14 10 7-13 1-3 12-4-12-13-1 10-7z" fill="$P"/>',
+ '<path d="M20 33 50 17l30 16-8 29-22 18-22-18z" fill="$A"/><path d="M50 27 36 47h12l-6 20 22-28H51z" fill="$P"/>',
+ '<path d="M22 30h56v42H22z" fill="$A"/><path d="M30 30V19h40v11m-40 8h40M36 50h28m-28 9h18" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/><path d="M42 18v-6h16v6" fill="none" stroke="$A" stroke-width="5"/>',
+ '<path d="M17 39 50 22l33 17-11 8v22L50 82 28 69V47z" fill="$A"/><path d="M31 48 50 57l19-9M38 51v5m24-5v5m-12 1v14m-9-8 9 8 9-8" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M20 37c5-13 17-17 31-13l10 7 15-4-8 12 9 11-19 1-9 22-17-10-10-19z" fill="$A"/><path d="M35 41 46 45l-8 7m27-11-12 4 7 7m-17 6 8 3 8-3" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M19 33 50 18l31 15-9 35-22 15-22-15z" fill="$A"/><path d="M25 43c9-11 15-11 25 0 10-11 16-11 25 0M29 55l21-10 21 10M50 46v24" fill="none" stroke="$P" stroke-width="5" stroke-linejoin="round"/>',
+ '<path d="M18 42 48 29l5 16 27 12-31 16-31-16 20-8z" fill="$A"/><path d="m25 55 25 12 24-12M45 42 32 49m24-3 15 6" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M21 26 50 17l29 9-5 34-24 21-24-21z" fill="$A"/><path d="M30 43c8-12 15-12 20 0 5-12 12-12 20 0M34 49h32M40 57l10 10 10-10" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M16 65 36 37 51 24l9 8-9 11 25 22-10 12-27-17-13 16z" fill="$A"/><path d="M22 27c22-20 45-11 55 6M31 34c17-12 31-7 40 4" fill="none" stroke="$P" stroke-width="5" stroke-linecap="round"/>',
+ '<path d="M50 17 60 39 83 42 66 57 71 81 50 68 29 81 34 57 17 42 40 39z" fill="$A"/><circle cx="50" cy="50" r="10" fill="$P"/><path d="M50 14v-7m34 43h8M50 86v7M8 50h8" stroke="$A" stroke-width="4"/>',
+ '<path d="M22 33 50 19l28 14-7 32-21 17-21-17z" fill="$A"/><path d="M31 40h38l-5 17-14 8-14-8z" fill="$P"/><path d="M50 39v27m-9-17 9 4 9-4" fill="none" stroke="$A" stroke-width="5"/>',
+ '<path d="M19 52c0-16 13-28 31-28s31 12 31 28-13 28-31 28-31-12-31-28z" fill="none" stroke="$A" stroke-width="8"/><path d="M34 39c10-9 22-9 32 0m-32 6c10-9 22-9 32 0M29 59c13 11 29 11 42 0" fill="none" stroke="$A" stroke-width="5" stroke-linecap="round"/>'
+];
+const FR_LOGO_SHAPES={shield:'M50 8 88 22 82 65 50 92 18 65 12 22z',roundel:'M50 8a42 42 0 1 0 0 84 42 42 0 0 0 0-84',diamond:'M50 7 91 50 50 93 9 50z'};
+function frEscape(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function frTeamLogoSvg(team,overrides={}){
+ const requestedIndex=Number(overrides.logoId??team.logoId??team.id?.slice(1)),index=Number.isInteger(requestedIndex)?((requestedIndex%FR_LOGO_MOTIFS.length)+FR_LOGO_MOTIFS.length)%FR_LOGO_MOTIFS.length:frTeamIndex(team.id);
+ const primary='#'+Number(overrides.primary??team.primary).toString(16).padStart(6,'0'),accent='#'+Number(overrides.accent??team.accent).toString(16).padStart(6,'0');
+ const shape=overrides.badgeShape??team.badgeShape??'shield',variant=overrides.logoVariant??team.logoVariant??'mascot';
+ const base=FR_LOGO_SHAPES[shape]||FR_LOGO_SHAPES.shield,mark=FR_LOGO_MOTIFS[index].replaceAll('$A',accent).replaceAll('$P',primary);
+ const content=variant==='monogram'?`<text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="29" fill="${accent}">${frEscape(overrides.abbr??team.abbr)}</text>`:variant==='minimal'?`<g transform="translate(0 3) scale(1 .8)">${mark}</g>`:mark;
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${base}" fill="${primary}" stroke="${accent}" stroke-width="4" stroke-linejoin="round"/><g>${content}</g><path d="M24 76h52" stroke="${accent}" stroke-width="3" stroke-linecap="round"/></svg>`
+}
+function frTeamLogo(team,className='teamLogo',overrides={}){
+ if(!team)return '';
+ return `<span class="${className}" role="img" aria-label="${frEscape(team.name)} logo">${frTeamLogoSvg(team,overrides)}</span>`
+}
 const FR_FIRST_NAMES=['Aiden','Amari','Andre','Ashton','Blake','Cameron','Caleb','Carter','Darius','Devin','Dylan','Elijah','Elliot','Emerson','Evan','Gabriel','Grant','Isaiah','Jalen','Jordan','Kai','Logan','Malik','Marcus','Mason','Micah','Noah','Owen','Parker','Quincy','Rafael','Riley','Sam','Tariq','Toby','Xavier','Zane','Jace','Miles','Rowan'];
 const FR_LAST_NAMES=['Adams','Bennett','Brooks','Carter','Cole','Cruz','Davis','Ellis','Foster','Garcia','Gray','Hayes','Hill','Howard','Jackson','James','Jenkins','Kelly','King','Lane','Lewis','Long','Martin','Miller','Moore','Morgan','Nelson','Parker','Perry','Price','Reed','Rivera','Ross','Scott','Stewart','Taylor','Turner','Ward','White','Young'];
 const FR_ROSTER_COUNTS={QB:3,RB:4,WR:7,TE:3,OL:9,DL:9,LB:7,CB:6,S:5};
 const FR={
- save:null,view:'hub',inGame:false,currentMatch:null,notice:'',playerMap:new Map(),saveError:''
+ save:null,view:'hub',inGame:false,currentMatch:null,notice:'',playerMap:new Map(),saveError:'',pendingTeamId:'t0',pendingIdentity:null,draftStorageWarned:false
 };
 function frMakePlayer(n,pos,teamId=null,rookie=false){
  const rng=seeded((n+1)*7919+(rookie?1207:271)+(FR.save?.year||1)*97);
@@ -1838,8 +1964,10 @@ function frMakeSchedule(save){
  }
  return rounds.slice(0,17)
 }
-function frCreateSave(teamId){
- const teams=FR_TEAM_DATA.map((row,i)=>({id:frTeamId(i),name:row[0],abbr:row[1],conference:i<16?'Aurora':'Summit',division:['North','East','South','West'][Math.floor((i%16)/4)],primary:row[2],accent:row[3],roster:[],wins:0,losses:0,ties:0,pointsFor:0,pointsAgainst:0,training:0}));
+function frCreateSave(teamId,identity=null){
+ const teams=FR_TEAM_DATA.map((row,i)=>({id:frTeamId(i),name:row[0],abbr:row[1],conference:i<16?'Aurora':'Summit',division:['North','East','South','West'][Math.floor((i%16)/4)],primary:row[2],accent:row[3],logoId:i,badgeShape:'shield',logoVariant:'mascot',roster:[],wins:0,losses:0,ties:0,pointsFor:0,pointsAgainst:0,training:0}));
+ const selected=teams.find(t=>t.id===teamId);if(!selected)return;
+ if(identity)Object.assign(selected,{city:identity.city,nickname:identity.nickname,name:`${identity.city} ${identity.nickname}`,abbr:identity.abbr.toUpperCase(),primary:Number.parseInt(identity.primary.slice(1),16),accent:Number.parseInt(identity.accent.slice(1),16),logoId:Number(identity.logoId),badgeShape:identity.badgeShape,logoVariant:identity.logoVariant,motto:identity.motto});
  const players=[];
  teams.forEach((team,ti)=>{
   for(const [pos,count] of Object.entries(FR_ROSTER_COUNTS))for(let j=0;j<count;j++){
@@ -1849,6 +1977,7 @@ function frCreateSave(teamId){
  const prospects=[];
  for(let i=0;i<FR_PROSPECT_COUNT;i++){const p=frMakePlayer(i,'QB',null,true);p.position=['QB','RB','WR','TE','OL','DL','LB','CB','S'][i%9];prospects.push(p.id);players.push(p)}
  FR.save={version:1,year:1,week:0,stage:'draft',userTeam:teamId,credits:5000,teams,players,prospects,schedule:[],draft:{pickIndex:0,order:[],picks:[]},playoffSeeds:null,playoffWinners:[],playoffRound:0,roundState:null,champion:null,history:[],createdAt:Date.now()};
+ FR.pendingIdentity=null;
  frRebuildPlayerMap();FR.save.teams.forEach(t=>t.overall=frTeamOverall(FR.save,t.id));FR.save.draft.order=FR.save.teams.slice().sort((a,b)=>a.overall-b.overall).map(t=>t.id);FR.view='draft';FR.notice='The franchise begins with 1,600 fictional draft prospects. Make your first pick.';
  frSave();frDraftAdvance();frRender();
 }
@@ -1859,7 +1988,7 @@ function frSave(){
 }
 function frLoad(){
  try{const raw=localStorage.getItem(FRANCHISE_KEY);if(!raw)return;const save=JSON.parse(raw);
-  if(save?.version===1&&Array.isArray(save.teams)&&Array.isArray(save.players)&&save.teams.length===32){FR.save=save;frRebuildPlayerMap()}
+  if(save?.version===1&&Array.isArray(save.teams)&&Array.isArray(save.players)&&save.teams.length===32){save.teams.forEach((team,i)=>{if(!Number.isInteger(team.logoId))team.logoId=i;if(!FR_LOGO_SHAPES[team.badgeShape])team.badgeShape='shield';if(!['mascot','monogram','minimal'].includes(team.logoVariant))team.logoVariant='mascot'});FR.save=save;frRebuildPlayerMap()}
  }catch(err){console.warn('Franchise save could not be loaded:',err);FR.saveError='The saved franchise could not be read.'}
 }
 function frStandings(conference){
@@ -1941,17 +2070,125 @@ function franchiseLabels(){
 function frShow(){
  $('overlay').style.display='none';$('franchiseOverlay').style.display='flex';frRender()
 }
-function frTeamOptions(){
- return FR_TEAM_DATA.map((t,i)=>`<option value="${frTeamId(i)}">${t[0]} — ${i<16?'Aurora':'Summit'} Conference</option>`).join('')
+const FR_TEAM_DRAFT_KEY='etFootball.teamIdentityDraft.v1';
+function frDefaultTeam(index){
+ const row=FR_TEAM_DATA[index],conference=index<16?'Aurora':'Summit';
+ return{id:frTeamId(index),name:row[0],abbr:row[1],conference,division:['North','East','South','West'][Math.floor((index%16)/4)],primary:row[2],accent:row[3],logoId:index,badgeShape:'shield',logoVariant:'mascot'}
+}
+function frTeamIndex(id){const index=Number(String(id||'t0').slice(1));return Number.isInteger(index)&&index>=0&&index<FR_TEAM_DATA.length?index:0}
+function frIdentityFromTeam(team){
+ const words=(team.city&&team.nickname)?[team.city,team.nickname]:String(team.name).split(' ');
+ return{city:words.shift()||'New',nickname:words.join(' ')||'Team',abbr:team.abbr,primary:'#'+team.primary.toString(16).padStart(6,'0'),accent:'#'+team.accent.toString(16).padStart(6,'0'),logoId:Number.isInteger(team.logoId)?team.logoId:frTeamIndex(team.id),badgeShape:team.badgeShape||'shield',logoVariant:team.logoVariant||'mascot',motto:team.motto||''}
+}
+function frRestoreIdentityDraft(team,draft){
+ const identity=frIdentityFromTeam(team);
+ if(!draft||typeof draft!=='object'||Array.isArray(draft))return identity;
+ for(const key of ['city','nickname','abbr','motto'])if(typeof draft[key]==='string')identity[key]=draft[key].slice(0,key==='motto'?42:22);
+ if(/^[A-Z0-9]{2,4}$/i.test(identity.abbr))identity.abbr=identity.abbr.toUpperCase();else identity.abbr=team.abbr;
+ for(const key of ['primary','accent'])if(typeof draft[key]==='string'&&/^#[0-9a-f]{6}$/i.test(draft[key]))identity[key]=draft[key];
+ if(Number.isInteger(draft.logoId)&&draft.logoId>=0&&draft.logoId<FR_TEAM_DATA.length)identity.logoId=draft.logoId;
+ if(FR_LOGO_SHAPES[draft.badgeShape])identity.badgeShape=draft.badgeShape;
+ if(['mascot','monogram','minimal'].includes(draft.logoVariant))identity.logoVariant=draft.logoVariant;
+ return identity
+}
+function frRenderTeamPicker(host){
+ if(!FR_TEAM_DATA.some((_,i)=>frTeamId(i)===FR.pendingTeamId))FR.pendingTeamId='t0';
+ host.innerHTML=`<div class="franchiseHead"><div><small>CREATE A FRANCHISE · STEP 1 OF 3</small><h2>CHOOSE YOUR TEAM</h2></div><button data-fr-action="home">BACK TO FRANCHISE</button></div><div class="franchiseStepbar"><span class="active">01 · CHOOSE TEAM</span><span>02 · CUSTOMIZE</span><span>03 · REVIEW &amp; START</span></div><div class="franchiseTeamBuilder"><section class="teamPickerPanel"><div class="teamPickerTools"><label class="srOnly" for="frTeamSearch">Search teams</label><input id="frTeamSearch" type="search" placeholder="Search teams, mascots, or abbreviation..." autocomplete="off"><label class="srOnly" for="frTeamConference">Filter by conference</label><select id="frTeamConference"><option value="ALL">ALL CONFERENCES</option><option value="Aurora">AURORA</option><option value="Summit">SUMMIT</option></select><label class="srOnly" for="frTeamDivision">Filter by division</label><select id="frTeamDivision"><option value="ALL">ALL DIVISIONS</option><option>North</option><option>East</option><option>South</option><option>West</option></select></div><div id="frTeamGrid" class="teamPickerGrid" role="group" aria-label="Choose from 32 fictional teams"></div><p id="frTeamCount" class="teamPickerCount" role="status"></p></section><aside id="frTeamPreview" class="teamPreviewPanel" aria-live="polite"></aside></div>`;
+ frUpdateTeamPicker()
+}
+function frUpdateTeamPicker(){
+ const grid=$('frTeamGrid');if(!grid)return;
+ const query=($('frTeamSearch').value||'').trim().toLowerCase(),conference=$('frTeamConference').value,division=$('frTeamDivision').value;
+ const teams=FR_TEAM_DATA.map((_,i)=>frDefaultTeam(i)).filter(team=>(conference==='ALL'||team.conference===conference)&&(division==='ALL'||team.division===division)&&(!query||`${team.name} ${team.abbr} ${team.conference} ${team.division}`.toLowerCase().includes(query)));
+ grid.innerHTML=teams.map(team=>`<button class="teamPickerTile" type="button" aria-pressed="${team.id===FR.pendingTeamId}" aria-label="Select ${frEscape(team.name)}" data-fr-team="${team.id}">${frTeamLogo(team,'teamLogo')}<strong>${frEscape(team.name)}</strong><small>${team.abbr} · ${team.division}</small></button>`).join('');
+ $('frTeamCount').textContent=`${teams.length} OF ${FR_TEAM_DATA.length} TEAMS`;
+ const team=frDefaultTeam(frTeamIndex(FR.pendingTeamId));
+ $('frTeamPreview').innerHTML=`<div class="teamPreviewBanner">SELECTED TEAM · ${team.conference.toUpperCase()} CONFERENCE</div><div class="teamPreviewIdentity">${frTeamLogo(team,'teamLogo')}<div><h3>${frEscape(team.name)}</h3><p>${team.abbr} · ${team.division.toUpperCase()} DIVISION</p><div class="teamSwatches"><i style="background:#${team.primary.toString(16).padStart(6,'0')}" title="Primary color"></i><i style="background:#${team.accent.toString(16).padStart(6,'0')}" title="Accent color"></i></div></div></div><div class="teamPreviewDetails"><div><span>LEAGUE SLOT</span><b>${team.conference} · ${team.division}</b></div><div><span>ROSTER</span><b>53 PLAYERS</b></div><div><span>TEAM IDENTITY</span><b>ORIGINAL FICTIONAL CLUB</b></div></div><div class="teamPickerActions"><button type="button" data-fr-action="customize">CUSTOMIZE THIS TEAM</button></div>`;
+}
+function frStartCustomization(){
+ const team=frDefaultTeam(frTeamIndex(FR.pendingTeamId));FR.pendingIdentity=frIdentityFromTeam(team);
+ try{
+  const saved=JSON.parse(localStorage.getItem(FR_TEAM_DRAFT_KEY)||'null');
+  if(saved?.teamId===team.id)FR.pendingIdentity=frRestoreIdentityDraft(team,saved.identity)
+ }catch(err){console.warn('Saved team-identity draft could not be loaded:',err)}
+ FR.view='customize-team';frRender()
+}
+function frReadIdentityForm(){
+ return{city:$('frCustomCity').value.trim(),nickname:$('frCustomNickname').value.trim(),abbr:$('frCustomAbbr').value.trim().toUpperCase(),primary:$('frCustomPrimary').value,accent:$('frCustomAccent').value,logoId:Number($('frLogoId').value),badgeShape:$('frBadgeShape').value,logoVariant:$('frLogoVariant').value,motto:$('frCustomMotto').value.trim()}
+}
+function frPersistIdentityDraft(identity){
+ FR.pendingIdentity=identity;
+ try{localStorage.setItem(FR_TEAM_DRAFT_KEY,JSON.stringify({teamId:FR.pendingTeamId,identity}))}
+ catch(err){if(!FR.draftStorageWarned){FR.draftStorageWarned=true;console.error('Team identity draft could not be saved:',err)}}
+}
+function frIdentityPreviewMarkup(identity){
+ const index=Number.isInteger(identity.logoId)&&identity.logoId>=0&&identity.logoId<FR_TEAM_DATA.length?identity.logoId:frTeamIndex(FR.pendingTeamId),base=frDefaultTeam(frTeamIndex(FR.pendingTeamId));
+ const safeColor=value=>/^#[0-9a-f]{6}$/i.test(value)?value:'#ffffff';
+ const primary=safeColor(identity.primary),accent=safeColor(identity.accent),name=`${identity.city||'Your City'} ${identity.nickname||'Team'}`;
+ const team={...base,name,abbr:identity.abbr||base.abbr,primary:Number.parseInt(primary.slice(1),16),accent:Number.parseInt(accent.slice(1),16),logoId:index,badgeShape:identity.badgeShape,logoVariant:identity.logoVariant};
+ const jersey=(away)=>`<svg viewBox="0 0 80 82" aria-hidden="true"><path d="M25 12 35 7h10l10 5 17 10-8 15-8-4v39H24V33l-8 4-8-15z" fill="${away?'#f0f3f6':primary}" stroke="${accent}" stroke-width="4" stroke-linejoin="round"/><path d="M31 13 40 22l9-9M25 40h30" fill="none" stroke="${away?primary:accent}" stroke-width="4"/><text x="40" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="900" fill="${away?primary:accent}">${frEscape(team.abbr)}</text></svg>`;
+ return`<div class="customTeamHero">${frTeamLogo(team,'teamLogo')}<h3>${frEscape(name)}</h3><small>${frEscape(team.abbr)} · ${frEscape(base.division.toUpperCase())} DIVISION</small>${identity.motto?`<p>${frEscape(identity.motto)}</p>`:''}</div><div class="uniformPreviewRow"><div class="uniformMini">${jersey(false)}HOME KIT</div><div class="uniformMini">${jersey(true)}AWAY KIT</div></div>`
+}
+function frUpdateIdentityPreview(){
+ const identity=frReadIdentityForm();frPersistIdentityDraft(identity);
+ const preview=$('frCustomPreview');if(preview)preview.innerHTML=frIdentityPreviewMarkup(identity);
+ document.querySelectorAll('[data-logo-id]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.logoId)===identity.logoId)));
+ const notice=$('frIdentityNotice');if(notice){notice.classList.remove('error');notice.textContent=frColorContrast(identity.primary,identity.accent)<2.5?'Color contrast is low; the logo may be harder to read at small sizes.':'Preview updates as you customize. The league remains at 32 teams.'}
+}
+function frColorLuminance(color){
+ if(!/^#[0-9a-f]{6}$/i.test(color))return 0;
+ const channels=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+ return .2126*channels[0]+.7152*channels[1]+.0722*channels[2]
+}
+function frColorContrast(a,b){const x=frColorLuminance(a),y=frColorLuminance(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function frRenderTeamCustomize(host){
+ if(!FR.pendingIdentity)FR.pendingIdentity=frIdentityFromTeam(frDefaultTeam(frTeamIndex(FR.pendingTeamId)));
+ const identity=FR.pendingIdentity,base=frDefaultTeam(frTeamIndex(FR.pendingTeamId));
+ host.innerHTML=`<div class="franchiseHead"><div><small>CREATE A FRANCHISE · STEP 2 OF 3</small><h2>BUILD YOUR TEAM IDENTITY</h2></div><button data-fr-action="back-to-picker">BACK TO TEAMS</button></div><div class="franchiseStepbar"><span>01 · CHOOSE TEAM</span><span class="active">02 · CUSTOMIZE</span><span>03 · REVIEW &amp; START</span></div><div class="franchiseCustomGrid"><section class="franchiseCard"><h3>TEAM BRAND</h3><div class="teamIdentityForm"><label for="frCustomCity">CITY / REGION<input id="frCustomCity" maxlength="22" value="${frEscape(identity.city)}"></label><label for="frCustomNickname">TEAM NICKNAME<input id="frCustomNickname" maxlength="22" value="${frEscape(identity.nickname)}"></label><label for="frCustomAbbr">SCOREBOARD ABBREVIATION<input id="frCustomAbbr" maxlength="4" value="${frEscape(identity.abbr)}"></label><label for="frCustomMotto">TEAM MOTTO<input id="frCustomMotto" maxlength="42" value="${frEscape(identity.motto||'')}" placeholder="Optional motto"></label><label for="frCustomPrimary">PRIMARY COLOR<input id="frCustomPrimary" type="color" value="${identity.primary}"></label><label for="frCustomAccent">ACCENT COLOR<input id="frCustomAccent" type="color" value="${identity.accent}"></label><label for="frBadgeShape">BADGE SHAPE<select id="frBadgeShape"><option value="shield">Shield</option><option value="roundel">Roundel</option><option value="diamond">Diamond</option></select></label><label for="frLogoVariant">LOGO TREATMENT<select id="frLogoVariant"><option value="mascot">Mascot mark</option><option value="monogram">Team monogram</option><option value="minimal">Minimal mark</option></select></label><label class="wide" for="frLogoId">CHOOSE AN ORIGINAL TEAM MARK</label><select id="frLogoId" class="franchiseSelect wide">${FR_TEAM_DATA.map((row,i)=>`<option value="${i}">${frEscape(row[0])} · Original motif</option>`).join('')}</select><div id="frLogoChoices" class="logoChoiceGrid wide" role="group" aria-label="Choose from 32 original team motifs">${FR_TEAM_DATA.map((row,i)=>{const team=frDefaultTeam(i);return`<button class="logoChoice" type="button" data-logo-id="${i}" aria-label="${frEscape(row[0])} motif" aria-pressed="${identity.logoId===i}">${frTeamLogo(team,'teamLogo',{primary:Number.parseInt(identity.primary.slice(1),16),accent:Number.parseInt(identity.accent.slice(1),16),logoId:i,badgeShape:'roundel'})}</button>`}).join('')}</div></div><p id="frIdentityNotice" class="identityNotice" role="status"></p><div class="franchiseActions"><button type="button" data-fr-action="reset-identity">RESTORE THIS TEAM'S ORIGINAL BRAND</button></div></section><aside class="teamIdentityPreview"><div id="frCustomPreview"></div><p class="franchiseNote">Customizing changes this fictional club’s name, badge, and colors. Its roster and division stay in place, keeping the league at 32 teams.</p></aside></div><div class="teamBuilderFooter"><button type="button" data-fr-action="back-to-picker">BACK TO TEAM SELECT</button><button type="button" class="primary" data-fr-action="review-team">REVIEW CUSTOM TEAM</button></div>`;
+ $('frBadgeShape').value=identity.badgeShape;$('frLogoVariant').value=identity.logoVariant;$('frLogoId').value=String(identity.logoId);
+ frUpdateIdentityPreview()
+}
+function frValidateIdentity(identity){
+ const clean=/^[A-Za-z0-9][A-Za-z0-9 .'-]{0,21}$/;
+ if(!clean.test(identity.city)||!clean.test(identity.nickname))return'Use 1–22 letters, numbers, spaces, apostrophes, periods, or hyphens for the city and nickname.';
+ if(`${identity.city} ${identity.nickname}`.length>38)return'The full team name must be 38 characters or fewer.';
+ if(!/^[A-Z0-9]{2,4}$/.test(identity.abbr))return'Use a 2–4 character abbreviation for the scoreboard.';
+ const name=`${identity.city} ${identity.nickname}`.toLowerCase(),other=FR_TEAM_DATA.map((_,i)=>frDefaultTeam(i)).filter(t=>t.id!==FR.pendingTeamId);
+ if(other.some(t=>t.name.toLowerCase()===name))return'That team name is already in this league. Choose a different name.';
+ if(other.some(t=>t.abbr.toUpperCase()===identity.abbr))return'That abbreviation is already in this league. Choose a different one.';
+ if(!/^#[0-9a-f]{6}$/i.test(identity.primary)||!/^#[0-9a-f]{6}$/i.test(identity.accent))return'Choose valid primary and accent colors.';
+ if(!Number.isInteger(identity.logoId)||identity.logoId<0||identity.logoId>=FR_TEAM_DATA.length)return'Choose one of the available original team marks.';
+ return''
+}
+function frCreateCustomTeam(){
+ const identity=FR.pendingIdentity,error=frValidateIdentity(identity);
+ if(error){FR.view='customize-team';frRender();const notice=$('frIdentityNotice');notice.textContent=error;notice.classList.add('error');return}
+ if(FR.save&&!confirm('Starting this franchise will replace the franchise save currently stored in this browser. Continue?'))return;
+ frCreateSave(FR.pendingTeamId,identity);
+ try{localStorage.removeItem(FR_TEAM_DRAFT_KEY)}catch(err){console.warn('The completed team-identity draft could not be cleared:',err)}
+}
+function frReviewCustomTeam(){
+ const identity=frReadIdentityForm(),error=frValidateIdentity(identity),notice=$('frIdentityNotice');
+ if(error){notice.textContent=error;notice.classList.add('error');return}
+ frPersistIdentityDraft(identity);FR.view='review-team';frRender()
+}
+function frRenderTeamReview(host){
+ const identity=FR.pendingIdentity,base=frDefaultTeam(frTeamIndex(FR.pendingTeamId));
+ if(!identity){FR.view='customize-team';frRender();return}
+ const preview=frIdentityPreviewMarkup(identity);
+ host.innerHTML=`<div class="franchiseHead"><div><small>CREATE A FRANCHISE · STEP 3 OF 3</small><h2>REVIEW YOUR TEAM</h2></div><button data-fr-action="back-to-customize">EDIT IDENTITY</button></div><div class="franchiseStepbar"><span>01 · CHOOSE TEAM</span><span>02 · CUSTOMIZE</span><span class="active">03 · REVIEW &amp; START</span></div><div class="franchiseTeamBuilder"><section class="teamPreviewPanel">${preview}</section><aside class="teamPreviewPanel"><div class="teamPreviewBanner">LEAGUE PLACEMENT</div><div class="teamPreviewDetails"><div><span>TEAM NAME</span><b>${frEscape(identity.city)} ${frEscape(identity.nickname)}</b></div><div><span>CONFERENCE</span><b>${frEscape(base.conference)}</b></div><div><span>DIVISION</span><b>${frEscape(base.division)}</b></div><div><span>ROSTER &amp; SCHEDULE SLOT</span><b>PRESERVED · 32-TEAM LEAGUE</b></div><div><span>TEAM MOTTO</span><b>${frEscape(identity.motto||'—')}</b></div></div>${FR.save?'<p class="identityNotice error">Starting this team will replace the franchise save currently in this browser.</p>':''}</aside></div><div class="teamBuilderFooter"><button type="button" data-fr-action="back-to-customize">EDIT IDENTITY</button><button type="button" data-fr-action="back-to-picker">CHOOSE A DIFFERENT TEAM</button><button type="button" class="primary" data-fr-action="confirm-create-team">CONFIRM &amp; ENTER DRAFT</button></div>`;
 }
 function frRender(){
  const host=$('franchiseContent');if(!host)return;
+ if(FR.view==='choose-team'){frRenderTeamPicker(host);return}
+ if(FR.view==='customize-team'){frRenderTeamCustomize(host);return}
+ if(FR.view==='review-team'){frRenderTeamReview(host);return}
  if(!FR.save||FR.view==='hub'){
   host.innerHTML=`<div class="franchiseHead"><div><small>ET SPORTS LAB · FRONT OFFICE</small><h2>GRIDIRON FRANCHISE</h2></div><button data-fr-action="close">BACK TO MAIN MENU</button></div>
    <p class="franchiseLead">Build a contender from the ground up. Choose your club, scout the next class, and lead your roster through a complete season to the Gridiron Championship.</p>
    <div class="franchiseFeatureStrip"><span><b>32</b> ORIGINAL CLUBS</span><span><b>1,700+</b> FICTIONAL PROSPECTS</span><span><b>17</b> REGULAR-SEASON GAMES</span><span>REWARDS ARE VIRTUAL CREDITS</span></div>
-   <div class="franchiseGrid"><div class="franchiseCard"><h3>START A NEW FRANCHISE</h3><label for="franchiseTeam">CHOOSE YOUR TEAM</label><select class="franchiseSelect" id="franchiseTeam">${frTeamOptions()}</select><div class="franchiseActions"><button class="primary" data-fr-action="new">CREATE TEAM &amp; ENTER DRAFT</button></div></div>
-   <div class="franchiseCard"><h3>CONTINUE YOUR STORY</h3><p>${FR.save?`${frTeam(FR.save,FR.save.userTeam)?.name||'Your team'} · Season ${FR.save.year} · ${FR.save.stage.toUpperCase()}`:'No franchise save yet. Your next dynasty starts here.'}</p><div class="franchiseActions">${FR.save?'<button class="primary" data-fr-action="continue">CONTINUE SAVED FRANCHISE</button>':''}<button data-fr-action="quick">BACK TO QUICK PLAY</button></div>${FR.saveError?`<div class="franchiseStatus">${FR.saveError}</div>`:''}</div></div>`;
+   <div class="franchiseGrid"><div class="franchiseCard"><h3>CREATE YOUR TEAM</h3><p>Choose one of the 32 original clubs, then customize its name, colors, and team mark. Its roster and league slot stay intact.</p><div class="franchiseActions"><button class="primary" data-fr-action="choose-team">CHOOSE &amp; CUSTOMIZE A TEAM</button></div></div>
+   <div class="franchiseCard"><h3>CONTINUE YOUR STORY</h3><p>${FR.save?`${frEscape(frTeam(FR.save,FR.save.userTeam)?.name||'Your team')} · Season ${FR.save.year} · ${FR.save.stage.toUpperCase()}`:'No franchise save yet. Your next dynasty starts here.'}</p><div class="franchiseActions">${FR.save?'<button class="primary" data-fr-action="continue">CONTINUE SAVED FRANCHISE</button>':''}<button data-fr-action="quick">BACK TO QUICK PLAY</button></div>${FR.saveError?`<div class="franchiseStatus">${frEscape(FR.saveError)}</div>`:''}</div></div>`;
   return
  }
  const save=FR.save,user=frTeam(save,save.userTeam),record=`${user.wins}-${user.losses}${user.ties?'-'+user.ties:''}`;
@@ -1977,8 +2214,8 @@ function frRender(){
  const progressValue=save.stage==='draft'?Math.round(save.draft.pickIndex/224*100):save.stage==='regular'?Math.round(Math.min(17,save.week)/17*100):save.stage==='playoffs'?Math.round((save.playoffRound||0)/4*100):100;
  const progressLabel=save.stage==='draft'?'DRAFT PROGRESS':save.stage==='regular'?'REGULAR-SEASON PROGRESS':save.stage==='playoffs'?'PLAYOFF RUN':'SEASON COMPLETE';
  const progressCount=save.stage==='draft'?`${save.draft.pickIndex} / 224 PICKS`:save.stage==='regular'?`${Math.min(save.week,17)} / 17 GAMES`:save.stage==='playoffs'?`ROUND ${Math.min((save.playoffRound||0)+1,4)} / 4`:'OFFSEASON';
- const topStandings=frStandings(user.conference).slice(0,5).map((t,i)=>`<tr><td>${i+1}</td><td><span class="franchiseTeamMark" style="background:#${t.primary.toString(16).padStart(6,'0')}"></span>${t.name}</td><td>${t.wins}-${t.losses}${t.ties?'-'+t.ties:''}</td><td>${t.overall||frTeamOverall(save,t.id)}</td></tr>`).join('');
- host.innerHTML=`<div class="franchiseHead"><div class="franchiseIdentity"><span class="franchiseTeamBadge" style="--team-primary:#${user.primary.toString(16).padStart(6,'0')};--team-accent:#${user.accent.toString(16).padStart(6,'0')}">${user.abbr}</span><div><small>FRANCHISE HUB · SEASON ${save.year}</small><h2>${user.name}</h2></div></div><button data-fr-action="close">EXIT FRANCHISE</button></div>
+ const topStandings=frStandings(user.conference).slice(0,5).map((t,i)=>`<tr><td>${i+1}</td><td>${frTeamLogo(t,'franchiseTeamMark teamLogo')} ${frEscape(t.name)}</td><td>${t.wins}-${t.losses}${t.ties?'-'+t.ties:''}</td><td>${t.overall||frTeamOverall(save,t.id)}</td></tr>`).join('');
+ host.innerHTML=`<div class="franchiseHead"><div class="franchiseIdentity"><span class="franchiseTeamBadge" style="--team-primary:#${user.primary.toString(16).padStart(6,'0')};--team-accent:#${user.accent.toString(16).padStart(6,'0')}">${frTeamLogo(user,'teamLogo')}</span><div><small>FRANCHISE HUB · SEASON ${save.year}</small><h2>${frEscape(user.name)}</h2></div></div><button data-fr-action="close">EXIT FRANCHISE</button></div>
   <div class="franchiseStats"><div class="franchiseStat"><b>${save.year}</b><small>SEASON</small></div><div class="franchiseStat"><b>${save.stage==='draft'?'DRAFT':save.stage==='regular'?Math.min(17,save.week+1):save.stage==='playoffs'?'PO':'OFF'}</b><small>WEEK / STAGE</small></div><div class="franchiseStat"><b>${record}</b><small>RECORD</small></div><div class="franchiseStat"><b>${save.credits.toLocaleString()}</b><small>TEAM CREDITS</small></div></div>
   <div class="franchiseSeasonProgress"><span>${progressLabel}</span><div class="franchiseProgressTrack"><i style="width:${progressValue}%"></i></div><b>${progressCount}</b></div>
   <div class="franchiseHomeGrid"><div class="franchiseCard"><h3>FRANCHISE DESK</h3><div class="franchiseStatus">${FR.notice||nextText}${FR.saveError?'<br>'+FR.saveError:''}</div><p>${nextText}</p>  <div class="franchiseActions"><button class="primary" data-fr-action="${playAction}">${playLabel}</button><button data-fr-action="roster">ROSTER &amp; TRAINING</button><button data-fr-action="standings">FULL STANDINGS</button><button data-fr-action="upgrade">UPGRADE FACILITY</button></div><p class="franchiseNote">Earn 500 credits for a win and 200 for a loss. Spend credits on player training. Credits have no real-money value.</p></div>
@@ -1988,7 +2225,7 @@ function frRender(){
 function frRenderDraft(host){
  const save=FR.save,index=save.draft.pickIndex,round=Math.floor(index/32)+1,pick=index+1,team=frTeam(save,save.userTeam);
  const positions=['ALL','QB','RB','WR','TE','OL','DL','LB','CB','S'];
- host.innerHTML=`<div class="franchiseHead"><div><small>FRANCHISE DRAFT · SEASON ${save.year}</small><h2>ROUND ${round} · ON THE CLOCK</h2></div><button data-fr-action="home">FRANCHISE HOME</button></div>
+ host.innerHTML=`<div class="franchiseHead"><div class="franchiseIdentity"><span class="franchiseTeamBadge">${frTeamLogo(team,'teamLogo')}</span><div><small>FRANCHISE DRAFT · SEASON ${save.year}</small><h2>ROUND ${round} · ON THE CLOCK</h2></div></div><button data-fr-action="home">FRANCHISE HOME</button></div>
   <div class="franchiseStatus">Pick ${pick} of 224 · ${team.name} is on the clock · ${save.prospects.length.toLocaleString()} prospects available</div>
   <div class="franchiseDraftMeter"><span>CLASS PROGRESS</span><div class="franchiseProgressTrack"><i style="width:${Math.round(index/224*100)}%"></i></div><b>${pick} / 224</b></div>
   <div class="franchiseGrid"><div class="franchiseCard"><h3>SCOUTING BOARD</h3><label for="frProspectSearch">SEARCH NAME OR POSITION</label><input id="frProspectSearch" class="franchiseInput" placeholder="Search fictional players or positions"><label for="frPositionFilter">POSITION FILTER</label><select id="frPositionFilter" class="franchiseSelect">${positions.map(p=>`<option>${p}</option>`).join('')}</select><label for="frProspectList">AVAILABLE PROSPECTS · SORTED BY OVERALL</label><select id="frProspectList" class="franchiseSelect franchiseProspectList" size="12" aria-label="Available draft prospects"></select><div class="franchiseActions"><button class="primary" data-fr-action="make-pick">DRAFT SELECTED PLAYER</button></div></div>
@@ -2008,7 +2245,7 @@ function frShowProspect(){
 }
 function frRenderRoster(host){
  const save=FR.save,team=frTeam(save,save.userTeam);
- host.innerHTML=`<div class="franchiseHead"><h2>${team.name} · ROSTER</h2><button data-fr-action="home">FRANCHISE HOME</button></div><div class="franchiseStatus">Training costs 350 credits per player and adds one overall point, up to 99. Current credits: ${save.credits.toLocaleString()}.</div>
+ host.innerHTML=`<div class="franchiseHead"><div class="franchiseIdentity"><span class="franchiseTeamBadge">${frTeamLogo(team,'teamLogo')}</span><div><small>${frEscape(team.division)} DIVISION · ${frEscape(team.conference)} CONFERENCE</small><h2>${frEscape(team.name)} · ROSTER</h2></div></div><button data-fr-action="home">FRANCHISE HOME</button></div><div class="franchiseStatus">Training costs 350 credits per player and adds one overall point, up to 99. Current credits: ${save.credits.toLocaleString()}.</div>
   <div class="franchiseRosterTools"><label for="frRosterSearch" class="srOnly">Search roster</label><input id="frRosterSearch" class="franchiseInput" type="search" placeholder="Search roster..."><label for="frRosterPosition" class="srOnly">Filter roster by position</label><select id="frRosterPosition" class="franchiseSelect"><option value="ALL">ALL POSITIONS</option>${Object.keys(FR_ROSTER_COUNTS).map(pos=>`<option value="${pos}">${pos}</option>`).join('')}</select><label for="frRosterSort" class="srOnly">Sort roster</label><select id="frRosterSort" class="franchiseSelect"><option value="overall">OVERALL · HIGH TO LOW</option><option value="potential">POTENTIAL · HIGH TO LOW</option><option value="age">AGE · LOW TO HIGH</option><option value="name">NAME · A TO Z</option></select><span id="frRosterCount" role="status"></span></div>
   <div class="franchiseTableWrap"><table class="franchiseTable"><thead><tr><th>POS</th><th>PLAYER</th><th>OVR</th><th>POT</th><th>AGE</th><th>TRAIN</th></tr></thead><tbody id="frRosterRows"></tbody></table></div><p class="franchiseNote"><span id="frRosterSummary"></span> · ${team.overall} team overall · ${save.prospects.length.toLocaleString()} draft prospects remain.</p>`;
  frFillRoster()
@@ -2025,7 +2262,7 @@ function frFillRoster(){
 }
 function frRenderStandings(host){
  const conferences=['Aurora','Summit'];
- host.innerHTML=`<div class="franchiseHead"><h2>LEAGUE STANDINGS</h2><button data-fr-action="home">FRANCHISE HOME</button></div><div class="franchiseGrid">${conferences.map(conf=>`<div class="franchiseCard"><h3>${conf.toUpperCase()} CONFERENCE</h3><div class="franchiseTableWrap"><table class="franchiseTable"><thead><tr><th>#</th><th>TEAM / DIVISION</th><th>W-L</th><th>PF</th><th>PA</th></tr></thead><tbody>${frStandings(conf).map((t,i)=>`<tr><td>${i+1}</td><td><span class="franchiseTeamMark" style="background:#${t.primary.toString(16).padStart(6,'0')}"></span>${t.name}<br><small>${t.division} Division</small></td><td>${t.wins}-${t.losses}${t.ties?'-'+t.ties:''}</td><td>${t.pointsFor}</td><td>${t.pointsAgainst}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}</div>`;
+ host.innerHTML=`<div class="franchiseHead"><div><small>LEAGUE OFFICE</small><h2>LEAGUE STANDINGS</h2></div><button data-fr-action="home">FRANCHISE HOME</button></div><div class="franchiseGrid">${conferences.map(conf=>`<div class="franchiseCard"><h3>${conf.toUpperCase()} CONFERENCE</h3><div class="franchiseTableWrap"><table class="franchiseTable"><thead><tr><th>#</th><th>TEAM / DIVISION</th><th>W-L</th><th>PF</th><th>PA</th></tr></thead><tbody>${frStandings(conf).map((t,i)=>`<tr><td>${i+1}</td><td>${frTeamLogo(t,'franchiseTeamMark teamLogo')} ${frEscape(t.name)}<br><small>${frEscape(t.division)} Division</small></td><td>${t.wins}-${t.losses}${t.ties?'-'+t.ties:''}</td><td>${t.pointsFor}</td><td>${t.pointsAgainst}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}</div>`;
 }
 function frPlayoffSeeds(){
  return{Aurora:frStandings('Aurora').slice(0,7).map((t,i)=>({id:t.id,seed:i+1})),Summit:frStandings('Summit').slice(0,7).map((t,i)=>({id:t.id,seed:i+1}))}
@@ -2133,7 +2370,17 @@ function frTrainPlayer(playerId){
 function frHandleAction(action){
  if(action==='close'){frRestoreLooks();FR.view='hub';$('franchiseOverlay').style.display='none';$('overlay').style.display='flex';return}
  if(action==='quick'){frRestoreLooks();FR.view='hub';$('franchiseOverlay').style.display='none';$('overlay').style.display='flex';return}
- if(action==='new'){frCreateSave($('franchiseTeam').value);return}
+ if(action==='choose-team'){FR.view='choose-team';frRender();return}
+ if(action==='customize'){frStartCustomization();return}
+ if(action==='back-to-picker'){FR.view='choose-team';frRender();return}
+ if(action==='back-to-customize'){FR.view='customize-team';frRender();return}
+ if(action==='reset-identity'){
+  FR.pendingIdentity=frIdentityFromTeam(frDefaultTeam(frTeamIndex(FR.pendingTeamId)));
+  try{localStorage.removeItem(FR_TEAM_DRAFT_KEY)}catch(err){console.warn('The team-identity draft could not be cleared:',err)}
+  FR.view='customize-team';frRender();return
+ }
+ if(action==='review-team'){frReviewCustomTeam();return}
+ if(action==='confirm-create-team'){frCreateCustomTeam();return}
  if(action==='continue'){if(!FR.save)return;FR.view=FR.save.stage==='draft'?'draft':'home';if(FR.save.stage==='draft')frDraftAdvance();frShow();return}
  if(action==='home'){FR.view='home';frRender();return}
  if(action==='roster'){FR.view='roster';frRender();return}
@@ -2167,10 +2414,23 @@ function frBindUI(){
  $('franchiseOpen').onclick=()=>{FR.view='hub';frShow()};
  $('franchiseContent').addEventListener('click',e=>{
   const train=e.target.closest('[data-fr-train]');if(train){frTrainPlayer(train.dataset.frTrain);return}
+  const team=e.target.closest('[data-fr-team]');if(team){FR.pendingTeamId=team.dataset.frTeam;frUpdateTeamPicker();return}
+  const logo=e.target.closest('[data-logo-id]');if(logo){$('frLogoId').value=logo.dataset.logoId;frUpdateIdentityPreview();return}
   const button=e.target.closest('[data-fr-action]');if(button)frHandleAction(button.dataset.frAction)
  });
- $('franchiseContent').addEventListener('input',e=>{if(e.target.id==='frProspectSearch')frFillProspectList();if(e.target.id==='frRosterSearch')frFillRoster()});
- $('franchiseContent').addEventListener('change',e=>{if(e.target.id==='frPositionFilter')frFillProspectList();if(e.target.id==='frProspectList')frShowProspect();if(['frRosterPosition','frRosterSort'].includes(e.target.id))frFillRoster()});
+ $('franchiseContent').addEventListener('input',e=>{
+  if(e.target.id==='frProspectSearch')frFillProspectList();
+  if(e.target.id==='frRosterSearch')frFillRoster();
+  if(e.target.id==='frTeamSearch')frUpdateTeamPicker();
+  if(['frCustomCity','frCustomNickname','frCustomAbbr','frCustomMotto','frCustomPrimary','frCustomAccent'].includes(e.target.id))frUpdateIdentityPreview()
+ });
+ $('franchiseContent').addEventListener('change',e=>{
+  if(e.target.id==='frPositionFilter')frFillProspectList();
+  if(e.target.id==='frProspectList')frShowProspect();
+  if(['frRosterPosition','frRosterSort'].includes(e.target.id))frFillRoster();
+  if(['frTeamConference','frTeamDivision'].includes(e.target.id))frUpdateTeamPicker();
+  if(['frLogoId','frBadgeShape','frLogoVariant'].includes(e.target.id))frUpdateIdentityPreview()
+ });
 }
 const SETTINGS_KEY='etFootball.settings.v010';
 const UI_SETTINGS_KEY='etFootball.ui.v1';
